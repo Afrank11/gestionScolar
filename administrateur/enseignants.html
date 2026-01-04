@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link rel="stylesheet" href="administrateur-css.css">
+     <link rel="stylesheet" href="enseignants.css">
+    <title>Administrateur</title>
+</head>
+<body>
+    
+<div class="main-container">
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <h3 class="hautMenu">ESPACE ADMIN</h3>
+        <hr class="separator">
+        <ul>
+            <li><a href="administrateur.html"><i class="fas fa-tachometer-alt"></i> Tableau De Bord</a></li>
+            <li><a href="eleves.html"><i class="fas fa-user-graduate"></i> Eleves</a></li>
+            <li><a href="scolarite.html"><i class="fas fa-file-invoice"></i> Scolarite</a></li>
+            <li><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i> Enseignants</a></li>
+            <li><a href="classe.html"><i class="fas fa-users"></i> Classe</a></li>
+            <li><a href="emploi-du-temps.html"><i class="fas fa-calendar-alt"></i> Emploi Du Temps</a></li>
+        </ul>
+    </div>
+
+
+ <div class="dashboard">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="date-info">
+                <span class="date-text" id="current-date"></span>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <div class="user-info">
+                <span class="username">Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+        </div>
+
+        <!-- GESTION DES Professeurs -->
+            <div id="admin-classes" class="page-section">
+                <div class="card">
+                    <h2>Gestion des Enseignants</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Rechercher un enseignant..." id="searchClasse" onkeyup="rechercherenseignant()">
+                        <button class="btn-primary" onclick="ouvrirModal('classe')">+ Ajouter un enseignant</button>
+                    </div>
+                    
+                    <div id="classesListe"></div>
+                </div>
+            </div>
+        </div>
+     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+<footer>
+    <div class="footer-container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Adresse : SUP'PTIC, Yaounde, Cameroun</p>
+            <p>Téléphone : +237 000 00 00 00</p>
+            <p>Email : contact@monsite.com</p>
+        </div>
+
+        <!-- Colonne 2 : Liens utiles -->
+        <div class="footer-column">
+            <h4>Liens utiles</h4>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Tableau de Bord</a></li>
+                <li><a href="#">Élèves</a></li>
+                <li><a href="#">Professeurs</a></li>
+                <li><a href="#">Cours</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Réseaux sociaux -->
+        <div class="footer-column">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Mon Site. Tous droits réservés.
+    </div>
+</footer>
+
+
+<script>
+   // =============================================
+// DONNÉES - Enseignants
+// =============================================
+var enseignants = [
+    {
+        id: 1,
+        matricule: 'ENS000001',
+        nom: 'Mbarga',
+        prenom: 'Jean',
+        email: 'jean.mbarga@supptic.com',
+        telephone: '+237 690 00 00 01',
+        matieres: ['Mathématiques', 'Physique'],
+        classes: ['ITT 3 - IR', 'ITT 2']
+    },
+    {
+        id: 2,
+        matricule: 'ENS000002',
+        nom: 'Nkolo',
+        prenom: 'Marie',
+        email: 'marie.nkolo@supptic.com',
+        telephone: '+237 690 00 00 02',
+        matieres: ['Informatique', 'Programmation'],
+        classes: ['ITT 3 - RT', 'Master 1 Ingénieur']
+    },
+    {
+        id: 3,
+        matricule: 'ENS000003',
+        nom: 'Fotso',
+        prenom: 'Paul',
+        email: 'paul.fotso@supptic.com',
+        telephone: '+237 690 00 00 03',
+        matieres: ['Anglais'],
+        classes: ['ITT 1', 'ITT 2', 'ITT 3 - IR']
+    }
+];
+
+// Liste des matières disponibles
+var matieresDisponibles = [
+    'Mathématiques',
+    'Physique',
+    'Chimie',
+    'Informatique',
+    'Programmation',
+    'Réseaux',
+    'Base de données',
+    'Anglais',
+    'Français',
+    'Gestion',
+    'Comptabilité'
+];
+
+// Liste des classes disponibles
+var classesDisponibles = [
+    'ITT 1',
+    'ITT 2',
+    'ITT 3 - IR',
+    'ITT 3 - RT',
+    'Master 1 Ingénieur',
+    'Master 2 Ingénieur'
+];
+
+var editId = null;
+
+// =============================================
+// AFFICHAGE DES ENSEIGNANTS
+// =============================================
+function afficherEnseignants(enseignantsAfficher = enseignants) {
+    var container = document.getElementById('classesListe');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    if (enseignantsAfficher.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">Aucun enseignant trouvé</p>';
+        return;
+    }
+    
+    // Créer le tableau
+    var table = document.createElement('table');
+    table.className = 'enseignants-table';
+    table.style.width = '100%';
+    table.style.borderCollapse = 'collapse';
+    table.style.background = 'white';
+    table.style.borderRadius = '8px';
+    table.style.overflow = 'hidden';
+    table.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)';
+    table.style.marginTop = '20px';
+    
+    // En-tête du tableau
+    var thead = document.createElement('thead');
+    thead.innerHTML = `
+        <tr>
+            <th style="background: #4a90e2; color: white; padding: 15px; text-align: left;">Matricule</th>
+            <th style="background: #4a90e2; color: white; padding: 15px; text-align: left;">Nom Complet</th>
+            <th style="background: #4a90e2; color: white; padding: 15px; text-align: left;">Email</th>
+            <th style="background: #4a90e2; color: white; padding: 15px; text-align: left;">Téléphone</th>
+            <th style="background: #4a90e2; color: white; padding: 15px; text-align: left;">Matières</th>
+            <th style="background: #4a90e2; color: white; padding: 15px; text-align: left;">Classes</th>
+            <th style="background: #4a90e2; color: white; padding: 15px; text-align: center;">Actions</th>
+        </tr>
+    `;
+    table.appendChild(thead);
+    
+    // Corps du tableau
+    var tbody = document.createElement('tbody');
+    enseignantsAfficher.forEach(function(ens) {
+        var row = document.createElement('tr');
+        row.style.borderBottom = '1px solid #f0f0f0';
+        row.style.transition = 'background 0.2s';
+        row.onmouseover = function() { this.style.background = '#f8f9fa'; };
+        row.onmouseout = function() { this.style.background = 'white'; };
+        
+        var matieresList = ens.matieres.map(function(m) {
+            return '<span style="background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 4px; margin: 2px; display: inline-block; font-size: 12px;">' + m + '</span>';
+        }).join(' ');
+        
+        var classesList = ens.classes.map(function(c) {
+            return '<span style="background: #f3e5f5; color: #7b1fa2; padding: 4px 8px; border-radius: 4px; margin: 2px; display: inline-block; font-size: 12px;">' + c + '</span>';
+        }).join(' ');
+        
+        row.innerHTML = `
+            <td style="padding: 15px; color: #666; font-weight: 500;">${ens.matricule}</td>
+            <td style="padding: 15px; color: #333; font-weight: 600;">${ens.nom} ${ens.prenom}</td>
+            <td style="padding: 15px; color: #666;">${ens.email}</td>
+            <td style="padding: 15px; color: #666;">${ens.telephone}</td>
+            <td style="padding: 15px;">${matieresList || '<span style="color: #999;">Aucune</span>'}</td>
+            <td style="padding: 15px;">${classesList || '<span style="color: #999;">Aucune</span>'}</td>
+            <td style="padding: 15px; text-align: center;">
+                <button onclick="modifierEnseignant(${ens.id})" style="background: #4CAF50; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; margin: 0 3px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                    <i class="fas fa-edit"></i> Modifier
+                </button>
+                <button onclick="supprimerEnseignant(${ens.id})" style="background: #f44336; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; margin: 0 3px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                    <i class="fas fa-trash"></i> Supprimer
+                </button>
+            </td>
+        `;
+        
+        tbody.appendChild(row);
+    });
+    
+    table.appendChild(tbody);
+    container.appendChild(table);
+}
+
+// =============================================
+// RECHERCHE ENSEIGNANT
+// =============================================
+function rechercherClasse() {
+    var term = document.getElementById('searchClasse').value.toLowerCase();
+    
+    var enseignantsFiltres = enseignants.filter(function(ens) {
+        var nomComplet = (ens.nom + ' ' + ens.prenom).toLowerCase();
+        var matieres = ens.matieres.join(' ').toLowerCase();
+        var classes = ens.classes.join(' ').toLowerCase();
+        
+        return nomComplet.includes(term) || 
+               ens.matricule.toLowerCase().includes(term) ||
+               ens.email.toLowerCase().includes(term) ||
+               matieres.includes(term) ||
+               classes.includes(term);
+    });
+    
+    afficherEnseignants(enseignantsFiltres);
+}
+
+// =============================================
+// MODAL POUR AJOUTER/MODIFIER UN ENSEIGNANT
+// =============================================
+function ouvrirModal(type) {
+    editId = null;
+    
+    // Créer le modal
+    var modal = document.createElement('div');
+    modal.id = 'modalEnseignant';
+    modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;';
+    
+    var modalContent = document.createElement('div');
+    modalContent.style.cssText = 'background: white; padding: 30px; border-radius: 10px; width: 600px; max-width: 90%; max-height: 90vh; overflow-y: auto;';
+    
+    modalContent.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="margin: 0; color: #333;">Ajouter un Enseignant</h2>
+            <button onclick="fermerModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #999;">&times;</button>
+        </div>
+        
+        <form id="formEnseignant" onsubmit="return false;">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: #555; font-weight: 500;">Matricule *</label>
+                <input type="text" id="matricule" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; color: #555; font-weight: 500;">Nom *</label>
+                    <input type="text" id="nom" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; color: #555; font-weight: 500;">Prénom *</label>
+                    <input type="text" id="prenom" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: #555; font-weight: 500;">Email *</label>
+                <input type="email" id="email" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: #555; font-weight: 500;">Téléphone *</label>
+                <input type="tel" id="telephone" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;" placeholder="+237 6XX XX XX XX">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: #555; font-weight: 500;">Matières enseignées *</label>
+                <div id="matieresContainer" style="border: 1px solid #ddd; border-radius: 5px; padding: 10px; max-height: 150px; overflow-y: auto;">
+                    ${matieresDisponibles.map(function(matiere) {
+                        return `<label style="display: block; padding: 5px; cursor: pointer;">
+                            <input type="checkbox" name="matieres" value="${matiere}" style="margin-right: 8px;">
+                            ${matiere}
+                        </label>`;
+                    }).join('')}
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #555; font-weight: 500;">Classes assignées *</label>
+                <div id="classesContainer" style="border: 1px solid #ddd; border-radius: 5px; padding: 10px; max-height: 150px; overflow-y: auto;">
+                    ${classesDisponibles.map(function(classe) {
+                        return `<label style="display: block; padding: 5px; cursor: pointer;">
+                            <input type="checkbox" name="classes" value="${classe}" style="margin-right: 8px;">
+                            ${classe}
+                        </label>`;
+                    }).join('')}
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" onclick="fermerModal()" style="padding: 10px 20px; border: 1px solid #ddd; background: white; color: #666; border-radius: 5px; cursor: pointer;">Annuler</button>
+                <button type="button" onclick="sauvegarderEnseignant()" style="padding: 10px 20px; border: none; background: #4a90e2; color: white; border-radius: 5px; cursor: pointer;">Enregistrer</button>
+            </div>
+        </form>
+    `;
+    
+    modal.appendChild(modalContent);
+    document.body.appendChild(modal);
+}
+
+// =============================================
+// MODIFIER UN ENSEIGNANT
+// =============================================
+function modifierEnseignant(id) {
+    var ens = enseignants.find(function(e) { return e.id === id; });
+    if (!ens) return;
+    
+    editId = id;
+    ouvrirModal('classe');
+    
+    // Remplir le formulaire avec les données existantes
+    setTimeout(function() {
+        document.getElementById('matricule').value = ens.matricule;
+        document.getElementById('nom').value = ens.nom;
+        document.getElementById('prenom').value = ens.prenom;
+        document.getElementById('email').value = ens.email;
+        document.getElementById('telephone').value = ens.telephone;
+        
+        // Cocher les matières
+        var checkboxesMatieres = document.querySelectorAll('input[name="matieres"]');
+        checkboxesMatieres.forEach(function(cb) {
+            cb.checked = ens.matieres.includes(cb.value);
+        });
+        
+        // Cocher les classes
+        var checkboxesClasses = document.querySelectorAll('input[name="classes"]');
+        checkboxesClasses.forEach(function(cb) {
+            cb.checked = ens.classes.includes(cb.value);
+        });
+        
+        // Changer le titre du modal
+        document.querySelector('#modalEnseignant h2').textContent = 'Modifier un Enseignant';
+    }, 100);
+}
+
+// =============================================
+// SAUVEGARDER UN ENSEIGNANT
+// =============================================
+function sauvegarderEnseignant() {
+    var matricule = document.getElementById('matricule').value.trim();
+    var nom = document.getElementById('nom').value.trim();
+    var prenom = document.getElementById('prenom').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var telephone = document.getElementById('telephone').value.trim();
+    
+    // Récupérer les matières sélectionnées
+    var matieres = [];
+    var checkboxesMatieres = document.querySelectorAll('input[name="matieres"]:checked');
+    checkboxesMatieres.forEach(function(cb) {
+        matieres.push(cb.value);
+    });
+    
+    // Récupérer les classes sélectionnées
+    var classes = [];
+    var checkboxesClasses = document.querySelectorAll('input[name="classes"]:checked');
+    checkboxesClasses.forEach(function(cb) {
+        classes.push(cb.value);
+    });
+    
+    // Validation
+    if (!matricule || !nom || !prenom || !email || !telephone) {
+        alert('Veuillez remplir tous les champs obligatoires');
+        return;
+    }
+    
+    if (matieres.length === 0) {
+        alert('Veuillez sélectionner au moins une matière');
+        return;
+    }
+    
+    if (classes.length === 0) {
+        alert('Veuillez sélectionner au moins une classe');
+        return;
+    }
+    
+    if (editId) {
+        // Modification
+        var index = enseignants.findIndex(function(e) { return e.id === editId; });
+        if (index !== -1) {
+            enseignants[index] = {
+                id: editId,
+                matricule: matricule,
+                nom: nom,
+                prenom: prenom,
+                email: email,
+                telephone: telephone,
+                matieres: matieres,
+                classes: classes
+            };
+        }
+    } else {
+        // Ajout
+        var newId = enseignants.length > 0 ? Math.max.apply(Math, enseignants.map(function(e) { return e.id; })) + 1 : 1;
+        enseignants.push({
+            id: newId,
+            matricule: matricule,
+            nom: nom,
+            prenom: prenom,
+            email: email,
+            telephone: telephone,
+            matieres: matieres,
+            classes: classes
+        });
+    }
+    
+    fermerModal();
+    afficherEnseignants();
+    
+    // Message de confirmation
+    var message = editId ? 'Enseignant modifié avec succès' : 'Enseignant ajouté avec succès';
+    afficherNotification(message, 'success');
+}
+
+// =============================================
+// SUPPRIMER UN ENSEIGNANT
+// =============================================
+function supprimerEnseignant(id) {
+    var ens = enseignants.find(function(e) { return e.id === id; });
+    if (!ens) return;
+    
+    if (confirm('Êtes-vous sûr de vouloir supprimer l\'enseignant ' + ens.nom + ' ' + ens.prenom + ' ?')) {
+        enseignants = enseignants.filter(function(e) { return e.id !== id; });
+        afficherEnseignants();
+        afficherNotification('Enseignant supprimé avec succès', 'success');
+    }
+}
+
+// =============================================
+// FERMER LE MODAL
+// =============================================
+function fermerModal() {
+    var modal = document.getElementById('modalEnseignant');
+    if (modal) {
+        modal.remove();
+    }
+    editId = null;
+}
+
+// =============================================
+// NOTIFICATION
+// =============================================
+function afficherNotification(message, type) {
+    var notif = document.createElement('div');
+    notif.style.cssText = 'position: fixed; top: 20px; right: 20px; padding: 15px 20px; border-radius: 5px; color: white; z-index: 2000; animation: slideIn 0.3s;';
+    notif.style.background = type === 'success' ? '#4CAF50' : '#f44336';
+    notif.textContent = message;
+    
+    document.body.appendChild(notif);
+    
+    setTimeout(function() {
+        notif.remove();
+    }, 3000);
+}
+
+// =============================================
+// FILTRE PAR MATIÈRE OU CLASSE
+// =============================================
+function ajouterFiltres() {
+    var searchBar = document.querySelector('.search-bar');
+    if (!searchBar) return;
+    
+    var filtresContainer = document.createElement('div');
+    filtresContainer.style.cssText = 'margin-top: 15px; display: flex; gap: 15px;';
+    
+    // Filtre par matière
+    var selectMatiere = document.createElement('select');
+    selectMatiere.id = 'filtreMatiere';
+    selectMatiere.style.cssText = 'padding: 10px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer;';
+    selectMatiere.innerHTML = '<option value="">Toutes les matières</option>' + 
+        matieresDisponibles.map(function(m) {
+            return '<option value="' + m + '">' + m + '</option>';
+        }).join('');
+    selectMatiere.onchange = appliquerFiltres;
+    
+    // Filtre par classe
+    var selectClasse = document.createElement('select');
+    selectClasse.id = 'filtreClasse';
+    selectClasse.style.cssText = 'padding: 10px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer;';
+    selectClasse.innerHTML = '<option value="">Toutes les classes</option>' + 
+        classesDisponibles.map(function(c) {
+            return '<option value="' + c + '">' + c + '</option>';
+        }).join('');
+    selectClasse.onchange = appliquerFiltres;
+    
+    filtresContainer.appendChild(selectMatiere);
+    filtresContainer.appendChild(selectClasse);
+    searchBar.appendChild(filtresContainer);
+}
+
+function appliquerFiltres() {
+    var filtreMatiere = document.getElementById('filtreMatiere').value;
+    var filtreClasse = document.getElementById('filtreClasse').value;
+    
+    var enseignantsFiltres = enseignants.filter(function(ens) {
+        var passMatiere = !filtreMatiere || ens.matieres.includes(filtreMatiere);
+        var passClasse = !filtreClasse || ens.classes.includes(filtreClasse);
+        return passMatiere && passClasse;
+    });
+    
+    afficherEnseignants(enseignantsFiltres);
+}
+
+// =============================================
+// FONCTIONS POUR LE BACKEND
+// =============================================
+
+/**
+ * Récupère tous les enseignants depuis le backend
+ */
+function chargerEnseignants() {
+    // TODO: Remplacer par un appel API
+    // fetch('/api/enseignants')
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         enseignants = data;
+    //         afficherEnseignants();
+    //     })
+    //     .catch(error => console.error('Erreur:', error));
+    
+    afficherEnseignants();
+}
+
+/**
+ * Exporte les données pour le backend
+ */
+function exporterDonneesBackend() {
+    var dataBackend = {
+        enseignants: enseignants,
+        statistiques: {
+            total: enseignants.length,
+            matieres: matieresDisponibles,
+            classes: classesDisponibles
+        }
+    };
+    
+    console.log('Données enseignants pour backend:', JSON.stringify(dataBackend, null, 2));
+    return dataBackend;
+}
+
+// =============================================
+// INITIALISATION
+// =============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Date
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+    
+    // Charger les enseignants
+    chargerEnseignants();
+    
+    // Ajouter les filtres
+    ajouterFiltres();
+    
+    // Style pour l'animation
+    var style = document.createElement('style');
+    style.textContent = '@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }';
+    document.head.appendChild(style);
+});
+</script>
+
+</body>
+</html>

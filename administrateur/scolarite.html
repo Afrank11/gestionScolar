@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link rel="stylesheet" href="administrateur-css.css">
+     <link rel="stylesheet" href="scolarite.css">
+     <link rel="stylesheet" href="eleves.css">
+    <title>Administrateur</title>
+</head>
+<body>
+    
+<div class="main-container">
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <h3 class="hautMenu">ESPACE ADMIN</h3>
+        <hr class="separator">
+        <ul>
+            <li><a href="administrateur.html"><i class="fas fa-tachometer-alt"></i> Tableau De Bord</a></li>
+            <li><a href="eleves.html"><i class="fas fa-user-graduate"></i> Eleves</a></li>
+            <li><a href="scolarite.html"><i class="fas fa-file-invoice"></i> Scolarite</a></li>
+            <li><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i> Enseignants</a></li>
+            <li><a href="classe.html"><i class="fas fa-users"></i> Classe</a></li>
+            <li><a href="emploi-du-temps.html"><i class="fas fa-calendar-alt"></i> Emploi Du Temps</a></li>
+        </ul>
+    </div>
+
+
+ <div class="dashboard">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="date-info">
+                <span class="date-text" id="current-date"></span>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <div class="user-info">
+                <span class="username">Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+        </div>
+       
+        <div class="section2">
+        <div class="section-header">
+                <span style="font-size: 22px; margin-top: 30px; margin-left: 15px;">Frais Scolaires</span>
+            </div>
+
+         <div class="stats-grid">
+
+                <div class="stat-card mini-card">
+                    <div class="icon">💵</div>
+                    <h4>Montant Total</h4>
+                    <div class="value" id="totalEtu">525.000fcfa</div>
+                </div>
+
+                <div class="stat-card mini-card stat-card-info">
+                    <div class="icon">💵</div>
+                    <h4>première tranche</h4>
+                    <div class="value" id="totalProf">275.000fcfa</div>
+                </div>
+
+                <div class="stat-card mini-card stat-card-success">
+                    <div class="icon">💵</div>
+                    <h4>Deuxieme Tranche</h4>
+                    <div class="value" id="totalClasses">250.000fcfa</div>
+                </div>
+        </div>
+
+        <div class="etat-des-paiements">
+            <h4 style="padding: 7px 40px; font-size: 21px;"> État des paiements</h4>
+        </div>
+         <div class="search-bar" style="padding-right: 50px; margin-left: 30px;">
+            <input style="margin-top: 30px;" type="text" placeholder="Rechercher un étudiant..." id="searchEtudiant" onkeyup="rechercherEtudiant()">
+            <button style="margin-top: 30px;" class="btn-primary" onclick="ouvrirModal('etudiant')"><div class="form-group">
+                    <select id="type_paiement">
+                          <option value="">- Sélectionner -</option>
+                          <option value="totalite">Totalité payée</option>
+                          <option value="premiere_tranche">1ère tranche payée</option>
+                          <option value="deuxieme_tranche">2ème tranche non payée</option>
+                          <option value="deuxieme_tranche">aucun paiement effectue</option>
+                    </select>
+
+                </div></button>
+        </div>
+
+          </div>
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+<footer>
+    <div class="footer-container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Adresse : SUP'PTIC, Yaounde, Cameroun</p>
+            <p>Téléphone : +237 000 00 00 00</p>
+            <p>Email : contact@monsite.com</p>
+        </div>
+
+        <!-- Colonne 2 : Liens utiles -->
+        <div class="footer-column">
+            <h4>Liens utiles</h4>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Tableau de Bord</a></li>
+                <li><a href="#">Élèves</a></li>
+                <li><a href="#">Professeurs</a></li>
+                <li><a href="#">Cours</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Réseaux sociaux -->
+        <div class="footer-column">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Mon Site. Tous droits réservés.
+    </div>
+</footer>
+
+
+<script>
+
+    // =============================================
+// DONNÉES - Étudiants et leurs paiements
+// =============================================
+var etudiants = [
+    // Exemples de données (viendront de la base de données)
+    {id: 1, mat: 'STD000001', nom: 'Dupont', prenom: 'Jean', classe: 'ITT 3 - IR', email: 'jean@email.com', scolarite: 525000, paye: 525000, tranche1: 275000, tranche2: 250000},
+    {id: 2, mat: 'STD000002', nom: 'Martin', prenom: 'Marie', classe: 'Master 1 Ingénieur', email: 'marie@email.com', scolarite: 525000, paye: 275000, tranche1: 275000, tranche2: 0},
+    {id: 3, mat: 'STD000003', nom: 'Kamga', prenom: 'Paul', classe: 'ITT 2', email: 'paul@email.com', scolarite: 525000, paye: 0, tranche1: 0, tranche2: 0},
+    {id: 4, mat: 'STD000004', nom: 'Ngo', prenom: 'Alice', classe: 'ITT 3 - RT', email: 'alice@email.com', scolarite: 525000, paye: 250000, tranche1: 0, tranche2: 250000}
+];
+
+var editId = null;
+
+// =============================================
+// CALCUL DES STATISTIQUES GLOBALES
+// =============================================
+function calculerStatistiques() {
+    var totalScolarite = 0;
+    var totalPaye = 0;
+    var totalTranche1 = 0;
+    var totalTranche2 = 0;
+    var nbTotalitePaye = 0;
+    var nbTranche1Payee = 0;
+    var nbTranche2NonPayee = 0;
+    var nbAucunPaiement = 0;
+    
+    etudiants.forEach(function(e) {
+        totalScolarite += e.scolarite;
+        totalPaye += e.paye;
+        totalTranche1 += e.tranche1;
+        totalTranche2 += e.tranche2;
+        
+        // Totalité payée
+        if (e.paye >= e.scolarite) {
+            nbTotalitePaye++;
+        } 
+        // 1ère tranche payée (avec ou sans 2ème tranche)
+        else if (e.tranche1 > 0) {
+            nbTranche1Payee++;
+        } 
+        // 2ème tranche payée mais pas la 1ère
+        else if (e.tranche2 > 0 && e.tranche1 === 0) {
+            nbTranche2NonPayee++;
+        } 
+        // Aucun paiement
+        else if (e.paye === 0) {
+            nbAucunPaiement++;
+        }
+    });
+    
+    return {
+        totalScolarite: totalScolarite,
+        totalPaye: totalPaye,
+        totalTranche1: totalTranche1,
+        totalTranche2: totalTranche2,
+        nbTotalitePaye: nbTotalitePaye,
+        nbTranche1Payee: nbTranche1Payee,
+        nbTranche2NonPayee: nbTranche2NonPayee,
+        nbAucunPaiement: nbAucunPaiement,
+        tauxRecouvrement: totalScolarite > 0 ? Math.round((totalPaye / totalScolarite) * 100) : 0
+    };
+}
+
+// =============================================
+// MISE À JOUR DES STATISTIQUES AFFICHÉES
+// =============================================
+function mettreAJourStatistiques() {
+    var stats = calculerStatistiques();
+    
+    // Mise à jour des cartes de statistiques (si tu veux les rendre dynamiques)
+    console.log('Statistiques:', stats);
+    
+    // Tu peux décommenter ces lignes si tu as les éléments dans ton HTML
+    // document.getElementById('totalEtu').textContent = formatMontant(stats.totalScolarite);
+    // document.getElementById('totalProf').textContent = formatMontant(stats.totalTranche1);
+    // document.getElementById('totalClasses').textContent = formatMontant(stats.totalTranche2);
+}
+
+// =============================================
+// AFFICHAGE DES ÉTUDIANTS PAR STATUT DE PAIEMENT
+// =============================================
+function afficherEtudiantsParStatut(filtre) {
+    var container = document.getElementById('etudiantsParStatut');
+
+    if (!container) {
+        // Si le conteneur n'existe pas, on le crée
+        var dashboard = document.querySelector('.dashboard');
+        container = document.createElement('div');
+        container.id = 'etudiantsParStatut';
+        container.style.padding = '0 30px';
+        dashboard.appendChild(container);
+    }
+    
+    container.innerHTML = '';
+    
+    var etudiantsFiltres = etudiants;
+    
+    // Filtrer selon le type de paiement sélectionné
+    switch(filtre) {
+        case 'totalite':
+            // Totalité payée
+            etudiantsFiltres = etudiants.filter(function(e) {
+                return e.paye >= e.scolarite;
+            });
+            afficherSection(container, 'Totalité Payée', etudiantsFiltres, 'success');
+            break;
+            
+        case 'premiere_tranche':
+            // 1ère tranche payée
+            etudiantsFiltres = etudiants.filter(function(e) {
+                return e.tranche1 > 0;
+            });
+            afficherSection(container, '1ère Tranche Payée', etudiantsFiltres, 'warning');
+            break;
+            
+        case 'deuxieme_tranche':
+            // 2ème tranche non payée (ceux qui ont payé la 1ère mais pas la 2ème)
+            etudiantsFiltres = etudiants.filter(function(e) {
+                return e.tranche1 > 0 && e.tranche2 === 0 && e.paye < e.scolarite;
+            });
+            afficherSection(container, '2ème Tranche Non Payée', etudiantsFiltres, 'info');
+            break;
+            
+        case 'aucun_paiement':
+            // Aucun paiement effectué
+            etudiantsFiltres = etudiants.filter(function(e) {
+                return e.paye === 0;
+            });
+            afficherSection(container, 'Aucun Paiement Effectué', etudiantsFiltres, 'danger');
+            break;
+            
+        default:
+            // Afficher toutes les catégories
+            var totalitePaye = etudiants.filter(function(e) { return e.paye >= e.scolarite; });
+            var tranche1Payee = etudiants.filter(function(e) { return e.tranche1 > 0 && e.paye < e.scolarite; });
+            var tranche2NonPayee = etudiants.filter(function(e) { return e.tranche1 > 0 && e.tranche2 === 0 && e.paye < e.scolarite; });
+            var aucunPaiement = etudiants.filter(function(e) { return e.paye === 0; });
+            
+            afficherSection(container, 'Totalité Payée', totalitePaye, 'success');
+            afficherSection(container, '1ère Tranche Payée', tranche1Payee, 'warning');
+            afficherSection(container, '2ème Tranche Non Payée', tranche2NonPayee, 'info');
+            afficherSection(container, 'Aucun Paiement Effectué', aucunPaiement, 'danger');
+            break;
+    }
+}
+
+function afficherSection(container, titre, etudiants, type) {
+    var section = document.createElement('div');
+    section.style.marginBottom = '30px';
+    
+    // Header de la section
+    var header = document.createElement('div');
+    header.style.background = type === 'success' ? '#d4edda' : type === 'warning' ? '#fff3cd' : type === 'info' ? '#d1ecf1' : '#f8d7da';
+    header.style.padding = '15px 20px';
+    header.style.borderRadius = '8px';
+    header.style.marginBottom = '15px';
+    header.style.borderLeft = '4px solid ' + (type === 'success' ? '#4CAF50' : type === 'warning' ? '#ff9800' : type === 'info' ? '#2196F3' : '#f44336');
+    
+    var icon = type === 'success' ? '✅' : type === 'warning' ? '⚠️' : type === 'info' ? 'ℹ️' : '❌';
+    header.innerHTML = '<h3 style="margin: 0; color: #333;">' + icon + ' ' + titre + ' (' + etudiants.length + ' étudiant' + (etudiants.length > 1 ? 's' : '') + ')</h3>';
+    section.appendChild(header);
+    
+    if (etudiants.length === 0) {
+        var emptyMsg = document.createElement('p');
+        emptyMsg.style.color = '#999';
+        emptyMsg.style.textAlign = 'center';
+        emptyMsg.style.padding = '20px';
+        emptyMsg.textContent = 'Aucun étudiant dans cette catégorie';
+        section.appendChild(emptyMsg);
+    } else {
+        // Créer le tableau
+        var table = document.createElement('table');
+        table.style.width = '100%';
+        table.style.borderCollapse = 'collapse';
+        table.style.background = 'white';
+        table.style.borderRadius = '8px';
+        table.style.overflow = 'hidden';
+        table.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)';
+        
+        table.innerHTML = '<thead><tr><th style="background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Matricule</th><th style="background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Nom Complet</th><th style="background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Classe</th><th style="background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Scolarité</th><th style="background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Tranche 1</th><th style="background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Tranche 2</th><th style="background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Total Payé</th><th style="background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Reste</th></tr></thead>';
+        
+        var tbody = document.createElement('tbody');
+        etudiants.forEach(function(e) {
+            var reste = e.scolarite - e.paye;
+            var row = document.createElement('tr');
+            row.style.borderBottom = '1px solid #f0f0f0';
+            row.innerHTML = '<td style="padding: 12px; color: #666;">' + e.mat + '</td><td style="padding: 12px; color: #666;">' + e.nom + ' ' + e.prenom + '</td><td style="padding: 12px; color: #666;">' + e.classe + '</td><td style="padding: 12px; color: #666;">' + formatMontant(e.scolarite) + '</td><td style="padding: 12px; color: #666;">' + formatMontant(e.tranche1) + '</td><td style="padding: 12px; color: #666;">' + formatMontant(e.tranche2) + '</td><td style="padding: 12px; font-weight: bold; color: #4CAF50;">' + formatMontant(e.paye) + '</td><td style="padding: 12px; font-weight: bold; color: ' + (reste > 0 ? '#f44336' : '#4CAF50') + ';">' + formatMontant(reste) + '</td>';
+            tbody.appendChild(row);
+        });
+        
+        table.appendChild(tbody);
+        section.appendChild(table);
+    }
+    
+    container.appendChild(section);
+}
+
+// =============================================
+// RECHERCHE ÉTUDIANT
+// =============================================
+function rechercherEtudiant() {
+    var term = document.getElementById('searchEtudiant').value.toLowerCase();
+    var tables = document.querySelectorAll('#etudiantsParStatut table tbody tr');
+    
+    tables.forEach(function(row) {
+        var text = row.textContent.toLowerCase();
+        if (text.includes(term) || term === '') {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+// =============================================
+// FILTRE PAR TYPE DE PAIEMENT
+// =============================================
+function filtrerParType() {
+    var select = document.getElementById('type_paiement');
+    var filtre = select.value;
+    afficherEtudiantsParStatut(filtre);
+}
+
+// =============================================
+// UTILITAIRES
+// =============================================
+function formatMontant(montant) {
+    if (montant === 0) return '0 FCFA';
+    return montant.toLocaleString('fr-FR') + ' FCFA';
+}
+
+// =============================================
+// FONCTIONS POUR LE BACKEND (à implémenter)
+// =============================================
+
+/**
+ * Récupère tous les étudiants depuis le backend
+ * À remplacer par un appel API : fetch('/api/etudiants')
+ */
+function chargerEtudiants() {
+    // TODO: Remplacer par un appel API
+    // fetch('/api/etudiants')
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         etudiants = data;
+    //         mettreAJourStatistiques();
+    //         afficherEtudiantsParStatut('');
+    //     })
+    //     .catch(error => console.error('Erreur:', error));
+    
+    // Pour l'instant, on utilise les données en dur
+    mettreAJourStatistiques();
+    afficherEtudiantsParStatut('');
+}
+
+/**
+ * Enregistre un paiement pour un étudiant
+ * À remplacer par un appel API POST
+ */
+function enregistrerPaiement(etudiantId, montant, typeTranche) {
+    // TODO: Remplacer par un appel API
+    // fetch('/api/paiements', {
+    //     method: 'POST',
+    //     headers: {'Content-Type': 'application/json'},
+    //     body: JSON.stringify({
+    //         etudiant_id: etudiantId,
+    //         montant: montant,
+    //         type_tranche: typeTranche,
+    //         date_paiement: new Date().toISOString()
+    //     })
+    // })
+    // .then(response => response.json())
+    // .then(data => {
+    //     alert('Paiement enregistré avec succès');
+    //     chargerEtudiants();
+    // })
+    // .catch(error => console.error('Erreur:', error));
+    
+    console.log('Paiement à enregistrer:', {etudiantId, montant, typeTranche});
+}
+
+/**
+ * Exporte les données pour le backend
+ * Format JSON prêt pour l'API
+ */
+function exporterDonneesBackend() {
+    var stats = calculerStatistiques();
+    
+    var dataBackend = {
+        etudiants: etudiants.map(function(e) {
+            return {
+                id: e.id,
+                matricule: e.mat,
+                nom: e.nom,
+                prenom: e.prenom,
+                classe: e.classe,
+                email: e.email,
+                scolarite: {
+                    montant_total: e.scolarite,
+                    montant_paye: e.paye,
+                    tranche1_paye: e.tranche1,
+                    tranche2_paye: e.tranche2,
+                    reste_a_payer: e.scolarite - e.paye,
+                    statut: e.paye >= e.scolarite ? 'complete' : 
+                            e.paye === 0 ? 'non_paye' : 'partiel'
+                }
+            };
+        }),
+        statistiques: stats
+    };
+    
+    console.log('Données prêtes pour le backend:', JSON.stringify(dataBackend, null, 2));
+    return dataBackend;
+}
+
+// =============================================
+// INITIALISATION
+// =============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Date
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+    
+    // Ajouter l'événement au select
+    var selectPaiement = document.getElementById('type_paiement');
+    if (selectPaiement) {
+        selectPaiement.addEventListener('change', filtrerParType);
+    }
+    
+    // Charger les données
+    chargerEtudiants();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link rel="stylesheet" href="administrateur-css.css">
+     <link rel="stylesheet" href="classe.css">
+    <title>Administrateur</title>
+</head>
+<body>
+    
+<div class="main-container">
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <h3 class="hautMenu">ESPACE ADMIN</h3>
+        <hr class="separator">
+        <ul>
+            <li><a href="administrateur.html"><i class="fas fa-tachometer-alt"></i> Tableau De Bord</a></li>
+            <li><a href="eleves.html"><i class="fas fa-user-graduate"></i> Eleves</a></li>
+            <li><a href="scolarite.html"><i class="fas fa-file-invoice"></i> Scolarite</a></li>
+            <li><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i> Enseignants</a></li>
+            <li><a href="classe.html"><i class="fas fa-users"></i> Classe</a></li>
+            <li><a href="emploi-du-temps.html"><i class="fas fa-calendar-alt"></i> Emploi Du Temps</a></li>
+        </ul>
+    </div>
+
+
+ <div class="dashboard">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="date-info">
+                <span class="date-text" id="current-date"></span>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <div class="user-info">
+                <span class="username">Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+        </div>
+
+        <!-- GESTION DES CLASSES -->
+            <div id="admin-classes" class="page-section">
+                <div class="card">
+                    <h2>Gestion des Classes</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Rechercher une classe..." id="searchClasse" onkeyup="rechercherClasse()">
+                        <button class="btn-primary" onclick="ouvrirModal('classe')">+ Ajouter une classe</button>
+                    </div>
+                    
+                    <div id="classesListe"></div>
+                </div>
+            </div>
+        </div>
+     </div>
+
+      <!-- Modal Classe -->
+     <div id="modalClasse" class="modal">
+        <div class="modal-content">
+            <h3 id="classeModalTitle">Ajouter une Classe</h3>
+            <div class="form-group">
+                <label>Nom de la classe</label>
+                <input type="text" id="classeNom" placeholder="Ex: Licence 1 Informatique">
+            </div>
+            <div class="form-group">
+                <label>Niveau</label>
+                <select id="classeNiveau">
+                    <option value="">-- Sélectionner --</option>
+                    <option>ITT1</option>
+                    <option>ITT2</option>
+                    <option>ITT3</option>
+                    <option>Master 1</option>
+                    <option>Master 2</option>
+                    <option>Inspecteur N1</option>
+                    <option>Inspecteur N2</option>
+                    <option>Inspecteur N3</option>
+                     <option>Inspecteur M1</option>
+                    <option>Inspecteur M2</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="fermerModal('classe')">Annuler</button>
+                <button class="btn-primary" onclick="sauvegarderClasse()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+<footer>
+    <div class="footer-container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Adresse : SUP'PTIC, Yaounde, Cameroun</p>
+            <p>Téléphone : +237 000 00 00 00</p>
+            <p>Email : contact@monsite.com</p>
+        </div>
+
+        <!-- Colonne 2 : Liens utiles -->
+        <div class="footer-column">
+            <h4>Liens utiles</h4>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Tableau de Bord</a></li>
+                <li><a href="#">Élèves</a></li>
+                <li><a href="#">Professeurs</a></li>
+                <li><a href="#">Cours</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Réseaux sociaux -->
+        <div class="footer-column">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Mon Site. Tous droits réservés.
+    </div>
+</footer>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+});
+</script>
+
+<script>
+
+    // =============================================
+// DONNÉES
+// =============================================
+var classes = [
+    {id: 1, formation: 'Ingénieur', nom: 'ITT 1', niveau: 'ITT1', filiere: null},
+    {id: 2, formation: 'Ingénieur', nom: 'ITT 2', niveau: 'ITT2', filiere: null},
+    {id: 3, formation: 'Ingénieur', nom: 'ITT 3 - IR', niveau: 'ITT3', filiere: 'IR'},
+    {id: 4, formation: 'Ingénieur', nom: 'ITT 3 - RT', niveau: 'ITT3', filiere: 'RT'},
+    {id: 5, formation: 'Ingénieur', nom: 'ITT 3 - RC', niveau: 'ITT3', filiere: 'RC'},
+    {id: 6, formation: 'Ingénieur', nom: 'Master 1 Ingénieur', niveau: 'M1', filiere: null},
+    {id: 7, formation: 'Ingénieur', nom: 'Master 2 Ingénieur - Sécurité', niveau: 'M2', filiere: 'Sécurité'},
+    {id: 8, formation: 'Ingénieur', nom: 'Master 2 Ingénieur - Télécom', niveau: 'M2', filiere: 'Télécom'},
+    {id: 9, formation: 'Inspecteur', nom: 'Inspecteur Niveau 1', niveau: 'N1', filiere: null},
+    {id: 10, formation: 'Inspecteur', nom: 'Inspecteur Niveau 2', niveau: 'N2', filiere: null},
+    {id: 11, formation: 'Inspecteur', nom: 'Inspecteur Niveau 3', niveau: 'N3', filiere: null},
+    {id: 12, formation: 'Inspecteur', nom: 'Inspecteur Master 1', niveau: 'M1', filiere: null},
+    {id: 13, formation: 'Inspecteur', nom: 'Inspecteur Master 2', niveau: 'M2', filiere: null}
+];
+
+var etudiants = []; // Pour les statistiques
+var professeurs = []; // Pour les statistiques
+
+var editId = null;
+
+// =============================================
+// AFFICHAGE DES CLASSES
+// =============================================
+function afficherClasses() {
+    var container = document.getElementById('classesListe');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    classes.forEach(function(c) {
+        var etudiantsClasse = etudiants.filter(function(e) { return e.classe === c.nom; });
+        var profsClasse = professeurs.filter(function(p) { 
+            return p.classes && p.classes.indexOf(c.nom) !== -1; 
+        });
+        
+        // Statistiques financières (simulées pour l'instant)
+        var totalScolarite = etudiantsClasse.length * 500000;
+        var totalPaye = 0;
+        var nbAJour = 0;
+        
+        etudiantsClasse.forEach(function(e) {
+            if (e.scolarite) totalScolarite = totalScolarite;
+            if (e.paye) {
+                totalPaye += e.paye;
+                if (e.paye >= e.scolarite) nbAJour++;
+            }
+        });
+        
+        var tauxPaiement = etudiantsClasse.length > 0 ? Math.round((nbAJour / etudiantsClasse.length) * 100) : 0;
+        var tauxRecouvrement = totalScolarite > 0 ? Math.round((totalPaye / totalScolarite) * 100) : 0;
+        
+        // Couleur badge selon niveau
+        var badgeClass = 'niveau-l1';
+        if (c.niveau === 'ITT1') badgeClass = 'niveau-l1';
+        else if (c.niveau === 'ITT2') badgeClass = 'niveau-l2';
+        else if (c.niveau === 'ITT3') badgeClass = 'niveau-l3';
+        else badgeClass = 'niveau-master';
+        
+        var card = document.createElement('div');
+        card.className = 'classe-card';
+        
+        var html = '<div class="classe-header">';
+        html += '<div class="classe-title">';
+        html += '<h3>📚 ' + c.nom + '</h3>';
+        html += '<span class="niveau-badge ' + badgeClass + '">' + c.niveau + '</span>';
+        html += '</div>';
+        html += '<div class="action-buttons">';
+        html += '<button class="btn-view" onclick="voirDetailsClasse(' + c.id + ')">👁️ Détails</button>';
+        html += '<button class="btn-edit" onclick="modifierClasse(' + c.id + ')">✏️</button>';
+        html += '<button class="btn-delete" onclick="supprimerClasse(' + c.id + ')">🗑️</button>';
+        html += '</div>';
+        html += '</div>';
+        
+        html += '<div class="classe-stats-grid">';
+        html += '<div class="classe-stat">';
+        html += '<div class="classe-stat-label">Étudiants</div>';
+        html += '<div class="classe-stat-value">' + etudiantsClasse.length + '</div>';
+        html += '</div>';
+        
+        html += '<div class="classe-stat">';
+        html += '<div class="classe-stat-label">Professeurs</div>';
+        html += '<div class="classe-stat-value" style="color: #4CAF50;">' + profsClasse.length + '</div>';
+        html += '</div>';
+        
+        html += '<div class="classe-stat">';
+        html += '<div class="classe-stat-label">À jour</div>';
+        var couleurAJour = tauxPaiement >= 75 ? '#4CAF50' : tauxPaiement >= 50 ? '#ff9800' : '#f44336';
+        html += '<div class="classe-stat-value" style="color: ' + couleurAJour + ';">' + tauxPaiement + '%</div>';
+        html += '</div>';
+        
+        html += '<div class="classe-stat">';
+        html += '<div class="classe-stat-label">Recouvrement</div>';
+        var couleurRecouv = tauxRecouvrement >= 75 ? '#4CAF50' : tauxRecouvrement >= 50 ? '#ff9800' : '#f44336';
+        html += '<div class="classe-stat-value" style="color: ' + couleurRecouv + ';">' + tauxRecouvrement + '%</div>';
+        html += '</div>';
+        html += '</div>';
+        
+        if (profsClasse.length > 0) {
+            html += '<div style="margin-top: 15px;">';
+            html += '<h4 style="color: #666; font-size: 14px; margin-bottom: 10px;">👨‍🏫 Professeurs de cette classe:</h4>';
+            html += '<div style="display: flex; flex-wrap: wrap; gap: 8px;">';
+            profsClasse.forEach(function(p) {
+                html += '<span style="background: #E3F2FD; color: #1976D2; padding: 6px 12px; border-radius: 12px; font-size: 13px;">' + p.nom + ' ' + p.prenom + ' (' + p.matiere + ')</span>';
+            });
+            html += '</div>';
+            html += '</div>';
+        }
+        
+        if (etudiantsClasse.length === 0) {
+            html += '<div class="alert-box alert-warning" style="margin-top: 15px;">';
+            html += '<div class="icon">⚠️</div>';
+            html += '<div>Aucun étudiant inscrit dans cette classe</div>';
+            html += '</div>';
+        }
+        
+        card.innerHTML = html;
+        container.appendChild(card);
+    });
+}
+
+// =============================================
+// MODAL
+// =============================================
+function ouvrirModal(type) {
+    editId = null;
+    document.getElementById('classeModalTitle').textContent = 'Ajouter une Classe';
+    document.getElementById('classeNom').value = '';
+    document.getElementById('classeNiveau').value = '';
+    document.getElementById('modalClasse').style.display = 'flex';
+}
+
+function fermerModal(type) {
+    document.getElementById('modalClasse').style.display = 'none';
+}
+
+// =============================================
+// SAUVEGARDE
+// =============================================
+function sauvegarderClasse() {
+    var nom = document.getElementById('classeNom').value;
+    var niveau = document.getElementById('classeNiveau').value;
+    
+    if (!nom || !niveau) {
+        alert('Veuillez remplir tous les champs');
+        return;
+    }
+    
+    if (editId) {
+        var idx = classes.findIndex(function(c) { return c.id === editId; });
+        var ancienNom = classes[idx].nom;
+        classes[idx].nom = nom;
+        classes[idx].niveau = niveau;
+        
+        // Mettre à jour dans les étudiants
+        etudiants.forEach(function(e) {
+            if (e.classe === ancienNom) {
+                e.classe = nom;
+            }
+        });
+        
+        // Mettre à jour dans les professeurs
+        professeurs.forEach(function(p) {
+            if (p.classes) {
+                var idx = p.classes.indexOf(ancienNom);
+                if (idx !== -1) {
+                    p.classes[idx] = nom;
+                }
+            }
+        });
+    } else {
+        var newId = classes.length > 0 ? Math.max.apply(Math, classes.map(function(c) { return c.id; })) + 1 : 14;
+        classes.push({
+            id: newId,
+            formation: 'Autre',
+            nom: nom,
+            niveau: niveau,
+            filiere: null
+        });
+    }
+    
+    afficherClasses();
+    fermerModal('classe');
+}
+
+// =============================================
+// MODIFIER
+// =============================================
+function modifierClasse(id) {
+    editId = id;
+    var c = classes.find(function(classe) { return classe.id === id; });
+    document.getElementById('classeModalTitle').textContent = 'Modifier une Classe';
+    document.getElementById('classeNom').value = c.nom;
+    document.getElementById('classeNiveau').value = c.niveau;
+    document.getElementById('modalClasse').style.display = 'flex';
+}
+
+// =============================================
+// SUPPRIMER
+// =============================================
+function supprimerClasse(id) {
+    var classe = classes.find(function(c) { return c.id === id; });
+    var etudiantsClasse = etudiants.filter(function(e) { return e.classe === classe.nom; });
+    
+    if (etudiantsClasse.length > 0) {
+        alert('Impossible de supprimer cette classe car elle contient ' + etudiantsClasse.length + ' étudiant(s)');
+        return;
+    }
+    
+    if (confirm('Supprimer la classe "' + classe.nom + '" ?')) {
+        classes = classes.filter(function(c) { return c.id !== id; });
+        afficherClasses();
+    }
+}
+
+// =============================================
+// VOIR DÉTAILS
+// =============================================
+function voirDetailsClasse(id) {
+    var classe = classes.find(function(c) { return c.id === id; });
+    var etudiantsClasse = etudiants.filter(function(e) { return e.classe === classe.nom; });
+    
+    var message = 'Détails de la classe: ' + classe.nom + '\n\n';
+    message += 'Niveau: ' + classe.niveau + '\n';
+    message += 'Nombre d\'étudiants: ' + etudiantsClasse.length + '\n\n';
+    
+    if (etudiantsClasse.length > 0) {
+        message += 'Liste des étudiants:\n';
+        etudiantsClasse.forEach(function(e) {
+            message += '- ' + e.nom + ' ' + e.prenom + ' (' + e.mat + ')\n';
+        });
+    } else {
+        message += 'Aucun étudiant inscrit.';
+    }
+    
+    alert(message);
+}
+
+function rechercherClasse() {
+    var term = document.getElementById('searchClasse').value.toLowerCase();
+    var cards = document.querySelectorAll('#classesListe .classe-card');
+    
+    cards.forEach(function(card) {
+        var text = card.textContent.toLowerCase();
+        if
+        (text.includes(term) || term === '') {
+card.style.display = '';
+} else {
+card.style.display = 'none';
+}
+});
+}
+// =============================================
+// INITIALISATION
+// =============================================
+document.addEventListener('DOMContentLoaded', function() {
+// Date
+const dateElement = document.getElementById('current-date');
+if (dateElement) {
+const today = new Date();
+const options = {
+weekday: 'long',
+year: 'numeric',
+month: 'long',
+day: 'numeric'
+};
+dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+}
+// Afficher les classes
+afficherClasses();
+});
+
+
+        
+</script>
+
+</body>
+</html>

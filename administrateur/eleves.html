@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="eleves.css">
+    <title>Administrateur</title>
+</head>
+<body>
+ <div class="main-container">
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <h3 class="hautMenu">ESPACE ADMIN</h3>
+        <hr class="separator">
+        <ul>
+            <li><a href="administrateur.html"><i class="fas fa-tachometer-alt"></i> Tableau De Bord</a></li>
+            <li><a href="eleves.html"><i class="fas fa-user-graduate"></i> Eleves</a></li>
+            <li><a href="scolarite.html"><i class="fas fa-file-invoice"></i> Scolarite</a></li>
+            <li><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i> Enseignants</a></li>
+            <li><a href="classe.html"><i class="fas fa-users"></i> Classe</a></li>
+            <li><a href="emploi-du-temps.html"><i class="fas fa-calendar-alt"></i> Emploi Du Temps</a></li>
+        </ul>
+    </div>
+
+ <!-- DASHBOARD -->
+     
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="date-info">
+                <span class="date-text" id="current-date"></span>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <div class="user-info">
+                <span class="username">Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+        </div>
+    
+
+
+    
+
+<!-- Gestion des étudiants -->
+ <div id="admin-students" class="page-section">
+    <div class="card">
+        <h2>Gestion des Étudiants</h2>
+        <div class="search-bar">
+            <input type="text" placeholder="Rechercher un étudiant..." id="searchEtudiant" onkeyup="rechercherEtudiant()">
+            <button class="btn-primary" onclick="ouvrirModal('etudiant')">+ Ajouter un étudiant</button>
+        </div>
+        
+        <!-- Conteneur où les étudiants seront affichés dynamiquement -->
+        <div id="etudiantsParClasse"></div>
+    </div>
+ </div>
+
+<!-- Modal Étudiant -->
+ <div id="modalEtudiant" class="modal">
+    <div class="modal-content">
+        <h3>Ajouter un Étudiant</h3>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Nom</label>
+                <input type="text" id="etuNom">
+            </div>
+            <div class="form-group">
+                <label>Prénom</label>
+                <input type="text" id="etuPrenom">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="etuEmail">
+        </div>
+        <div class="form-group">
+            <label>Classe</label>
+            <select id="etuClasse" required>
+                <option value="">-- Sélectionner une classe --</option>
+                <optgroup label="🎓 INGÉNIEURS DES TRAVAUX">
+                    <option>ITT 1</option>
+                    <option>ITT 2</option>
+                    <option>ITT 3 - IR</option>
+                    <option>ITT 3 - RT</option>
+                    <option>ITT 3 - RC</option>
+                </optgroup>
+                <optgroup label="🎓 MASTERS INGÉNIEUR">
+                    <option>Master 1 Ingénieur</option>
+                    <option>Master 2 Ingénieur - Sécurité</option>
+                    <option>Master 2 Ingénieur - Télécom</option>
+                </optgroup>
+                <optgroup label="👔 INSPECTEURS">
+                    <option>Inspecteur Niveau 1</option>
+                    <option>Inspecteur Niveau 2</option>
+                    <option>Inspecteur Niveau 3</option>
+                    <option>Inspecteur Master 1</option>
+                    <option>Inspecteur Master 2</option>
+                </optgroup>
+            </select>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="fermerModal('etudiant')">Annuler</button>
+            <button class="btn-primary" onclick="sauvegarderEtudiant()">Enregistrer</button>
+        </div>
+    </div>
+ </div>
+
+
+    </div>
+
+
+  </div>
+  </div>
+</div>
+<footer>
+    <div class="footer-container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Adresse : SUP'PTIC, Yaounde, Cameroun</p>
+            <p>Téléphone : +237 000 00 00 00</p>
+            <p>Email : contact@monsite.com</p>
+        </div>
+
+        <!-- Colonne 2 : Liens utiles -->
+        <div class="footer-column">
+            <h4>Liens utiles</h4>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Tableau de Bord</a></li>
+                <li><a href="#">Élèves</a></li>
+                <li><a href="#">Professeurs</a></li>
+                <li><a href="#">Cours</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Réseaux sociaux -->
+        <div class="footer-column">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Mon Site. Tous droits réservés.
+    </div>
+</footer>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+});
+</script>
+
+<script>
+
+    // =============================================
+// DONNÉES
+// =============================================
+var etudiants = []; // Vide au départ
+var editId = null;
+
+var classes = [
+    // Ingénieurs des Travaux
+    {id: 1, formation: 'Ingénieur', nom: 'ITT 1', niveau: 'ITT1', filiere: null},
+    {id: 2, formation: 'Ingénieur', nom: 'ITT 2', niveau: 'ITT2', filiere: null},
+    {id: 3, formation: 'Ingénieur', nom: 'ITT 3 - IR', niveau: 'ITT3', filiere: 'IR'},
+    {id: 4, formation: 'Ingénieur', nom: 'ITT 3 - RT', niveau: 'ITT3', filiere: 'RT'},
+    {id: 5, formation: 'Ingénieur', nom: 'ITT 3 - RC', niveau: 'ITT3', filiere: 'RC'},
+    {id: 6, formation: 'Ingénieur', nom: 'Master 1 Ingénieur', niveau: 'M1', filiere: null},
+    {id: 7, formation: 'Ingénieur', nom: 'Master 2 Ingénieur - Sécurité', niveau: 'M2', filiere: 'Sécurité'},
+    {id: 8, formation: 'Ingénieur', nom: 'Master 2 Ingénieur - Télécom', niveau: 'M2', filiere: 'Télécom'},
+    
+    // Inspecteurs
+    {id: 9, formation: 'Inspecteur', nom: 'Inspecteur Niveau 1', niveau: 'N1', filiere: null},
+    {id: 10, formation: 'Inspecteur', nom: 'Inspecteur Niveau 2', niveau: 'N2', filiere: null},
+    {id: 11, formation: 'Inspecteur', nom: 'Inspecteur Niveau 3', niveau: 'N3', filiere: null},
+    {id: 12, formation: 'Inspecteur', nom: 'Inspecteur Master 1', niveau: 'M1', filiere: null},
+    {id: 13, formation: 'Inspecteur', nom: 'Inspecteur Master 2', niveau: 'M2', filiere: null}
+];
+
+// =============================================
+// AFFICHAGE ÉTUDIANTS
+// =============================================
+function afficherEtudiants() {
+    var container = document.getElementById('etudiantsParClasse');
+    container.innerHTML = '';
+    
+    var formations = ['Ingénieur', 'Inspecteur'];
+    
+    formations.forEach(function(formation) {
+        var classesFormation = classes.filter(function(c) { return c.formation === formation; });
+        var etudiantsFormation = etudiants.filter(function(e) {
+            return classesFormation.some(function(c) { return c.nom === e.classe; });
+        });
+        
+        var formationSection = document.createElement('div');
+        formationSection.className = 'formation-section';
+        
+        var header = document.createElement('div');
+        header.className = 'formation-header';
+        header.onclick = function() { toggleFormation(formation); };
+        
+        var icon = formation === 'Ingénieur' ? '🎓' : '👔';
+        var titre = formation === 'Ingénieur' ? 'INGÉNIEURS DES TRAVAUX & MASTERS' : 'INSPECTEURS';
+        
+        header.innerHTML = '<h3>' + icon + ' ' + titre + '</h3><div class="formation-stats"><span>📚 ' + classesFormation.length + ' classes</span><span>👨‍🎓 ' + etudiantsFormation.length + ' étudiants</span></div>';
+        formationSection.appendChild(header);
+        
+        var content = document.createElement('div');
+        content.id = 'formation-' + formation;
+        content.className = 'formation-content';
+        
+        if (formation === 'Ingénieur') {
+            afficherNiveau(content, 'ITT1', 'ITT 1');
+            afficherNiveau(content, 'ITT2', 'ITT 2');
+            afficherNiveauAvecFilieres(content, 'ITT3', 'ITT 3', ['IR', 'RT', 'RC']);
+            afficherNiveau(content, 'M1', 'Master 1 Ingénieur');
+            afficherNiveauAvecFilieres(content, 'M2', 'Master 2 Ingénieur', ['Sécurité', 'Télécom']);
+        } else {
+            afficherNiveau(content, 'N1', 'Inspecteur Niveau 1');
+            afficherNiveau(content, 'N2', 'Inspecteur Niveau 2');
+            afficherNiveau(content, 'N3', 'Inspecteur Niveau 3');
+            afficherNiveau(content, 'M1', 'Inspecteur Master 1');
+            afficherNiveau(content, 'M2', 'Inspecteur Master 2');
+        }
+        
+        formationSection.appendChild(content);
+        container.appendChild(formationSection);
+    });
+}
+
+function afficherNiveau(container, niveauCode, niveauNom) {
+    var classesNiveau = classes.filter(function(c) { return c.niveau === niveauCode && !c.filiere; });
+    
+    classesNiveau.forEach(function(classe) {
+        var etudiantsClasse = etudiants.filter(function(e) { return e.classe === classe.nom; });
+        
+        var niveauDiv = document.createElement('div');
+        niveauDiv.className = 'niveau-section';
+        
+        var niveauHeader = document.createElement('div');
+        niveauHeader.className = 'niveau-header';
+        niveauHeader.innerHTML = '<h4>📖 ' + classe.nom + ' (' + etudiantsClasse.length + ' étudiant' + (etudiantsClasse.length > 1 ? 's' : '') + ')</h4>';
+        niveauDiv.appendChild(niveauHeader);
+        
+        if (etudiantsClasse.length > 0) {
+            var table = creerTableauEtudiants(etudiantsClasse);
+            niveauDiv.appendChild(table);
+        } else {
+            var emptyMsg = document.createElement('p');
+            emptyMsg.style.color = '#999';
+            emptyMsg.style.textAlign = 'center';
+            emptyMsg.style.padding = '20px';
+            emptyMsg.textContent = 'Aucun étudiant inscrit dans cette classe';
+            niveauDiv.appendChild(emptyMsg);
+        }
+        
+        container.appendChild(niveauDiv);
+    });
+}
+
+function afficherNiveauAvecFilieres(container, niveauCode, niveauNom, filieres) {
+    var niveauDiv = document.createElement('div');
+    niveauDiv.className = 'niveau-section';
+    
+    var classesFilieres = classes.filter(function(c) { return c.niveau === niveauCode && c.filiere; });
+    var totalEtudiants = 0;
+    classesFilieres.forEach(function(c) {
+        totalEtudiants += etudiants.filter(function(e) { return e.classe === c.nom; }).length;
+    });
+    
+    var niveauHeader = document.createElement('div');
+    niveauHeader.className = 'niveau-header';
+    niveauHeader.innerHTML = '<h4>📖 ' + niveauNom + ' (' + totalEtudiants + ' étudiant' + (totalEtudiants > 1 ? 's' : '') + ' - ' + filieres.length + ' filières)</h4>';
+    niveauDiv.appendChild(niveauHeader);
+    
+    filieres.forEach(function(filiere) {
+        var classeFiliere = classes.find(function(c) { return c.niveau === niveauCode && c.filiere === filiere; });
+        if (classeFiliere) {
+            var etudiantsFiliere = etudiants.filter(function(e) { return e.classe === classeFiliere.nom; });
+            
+            var filiereDiv = document.createElement('div');
+            filiereDiv.className = 'filiere-section';
+            
+            var filiereHeader = document.createElement('div');
+            filiereHeader.style.background = '#fff';
+            filiereHeader.style.padding = '12px 20px';
+            filiereHeader.style.borderLeft = '3px solid #4CAF50';
+            filiereHeader.style.borderRadius = '6px';
+            filiereHeader.style.marginBottom = '10px';
+            filiereHeader.innerHTML = '<strong style="color: #4CAF50;">▸ Filière ' + filiere + '</strong> <span style="color: #666; margin-left: 10px;">(' + etudiantsFiliere.length + ' étudiant' + (etudiantsFiliere.length > 1 ? 's' : '') + ')</span>';
+            filiereDiv.appendChild(filiereHeader);
+            
+            if (etudiantsFiliere.length > 0) {
+                var table = creerTableauEtudiants(etudiantsFiliere);
+                filiereDiv.appendChild(table);
+            } else {
+                var emptyMsg = document.createElement('p');
+                emptyMsg.style.color = '#999';
+                emptyMsg.style.textAlign = 'center';
+                emptyMsg.style.padding = '15px';
+                emptyMsg.style.marginLeft = '20px';
+                emptyMsg.textContent = 'Aucun étudiant dans cette filière';
+                filiereDiv.appendChild(emptyMsg);
+            }
+            
+            niveauDiv.appendChild(filiereDiv);
+        }
+    });
+    
+    container.appendChild(niveauDiv);
+}
+
+function creerTableauEtudiants(etudiantsListe) {
+    var table = document.createElement('table');
+    table.innerHTML = '<thead><tr><th>Matricule</th><th>Nom complet</th><th>Email</th><th>Actions</th></tr></thead>';
+    
+    var tbody = document.createElement('tbody');
+    etudiantsListe.forEach(function(e) {
+        var row = document.createElement('tr');
+        row.innerHTML = '<td>' + e.mat + '</td><td>' + e.nom + ' ' + e.prenom + '</td><td>' + e.email + '</td><td><button class="btn-edit" onclick="modifierEtudiant(' + e.id + ')">✏️ Modifier</button> <button class="btn-delete" onclick="supprimerEtudiant(' + e.id + ')">🗑️ Supprimer</button></td>';
+        tbody.appendChild(row);
+    });
+    
+    table.appendChild(tbody);
+    return table;
+}
+
+function toggleFormation(formation) {
+    var content = document.getElementById('formation-' + formation);
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+    } else {
+        content.style.display = 'none';
+    }
+}
+
+// =============================================
+// MODAL
+// =============================================
+function ouvrirModal(type) {
+    editId = null;
+    document.getElementById('etuNom').value = '';
+    document.getElementById('etuPrenom').value = '';
+    document.getElementById('etuEmail').value = '';
+    document.getElementById('etuClasse').value = '';
+    document.getElementById('modalEtudiant').style.display = 'block';
+}
+
+function fermerModal(type) {
+    document.getElementById('modalEtudiant').style.display = 'none';
+}
+
+// =============================================
+// SAUVEGARDE
+// =============================================
+function sauvegarderEtudiant() {
+    var nom = document.getElementById('etuNom').value;
+    var prenom = document.getElementById('etuPrenom').value;
+    var email = document.getElementById('etuEmail').value;
+    var classe = document.getElementById('etuClasse').value;
+    
+    if (!nom || !prenom || !email || !classe) {
+        alert('Remplissez tous les champs obligatoires');
+        return;
+    }
+    
+    if (editId) {
+        var idx = etudiants.findIndex(function(e) { return e.id === editId; });
+        etudiants[idx].nom = nom;
+        etudiants[idx].prenom = prenom;
+        etudiants[idx].email = email;
+        etudiants[idx].classe = classe;
+    } else {
+        var newId = etudiants.length > 0 ? Math.max.apply(Math, etudiants.map(function(e) { return e.id; })) + 1 : 1;
+        etudiants.push({
+            id: newId,
+            mat: 'STD' + String(newId).padStart(6, '0'),
+            nom: nom,
+            prenom: prenom,
+            classe: classe,
+            email: email
+        });
+    }
+    
+    afficherEtudiants();
+    fermerModal('etudiant');
+}
+
+// =============================================
+// MODIFIER
+// =============================================
+function modifierEtudiant(id) {
+    editId = id;
+    var e = etudiants.find(function(etu) { return etu.id === id; });
+    document.getElementById('etuNom').value = e.nom;
+    document.getElementById('etuPrenom').value = e.prenom;
+    document.getElementById('etuEmail').value = e.email;
+    document.getElementById('etuClasse').value = e.classe;
+    document.getElementById('modalEtudiant').style.display = 'block';
+}
+
+// =============================================
+// SUPPRIMER
+// =============================================
+function supprimerEtudiant(id) {
+    if (confirm('Supprimer cet étudiant ?')) {
+        etudiants = etudiants.filter(function(e) { return e.id !== id; });
+        afficherEtudiants();
+    }
+}
+
+// =============================================
+// RECHERCHE
+// =============================================
+function rechercherEtudiant() {
+    var term = document.getElementById('searchEtudiant').value.toLowerCase();
+    var tables = document.querySelectorAll('#etudiantsParClasse table tbody tr');
+    
+    tables.forEach(function(row) {
+        var text = row.textContent.toLowerCase();
+        if (text.includes(term) || term === '') {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+// =============================================
+// INITIALISATION AU CHARGEMENT
+// =============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Date
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+    
+    // Afficher les étudiants au chargement
+    afficherEtudiants();
+});
+</script>
+
+</body>
+</html>

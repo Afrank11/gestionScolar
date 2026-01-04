@@ -1,0 +1,187 @@
+
+.etat-des-paiements{
+    background-color: azure;
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+    width: auto;
+    height: 90px;
+    border-radius: 30px;
+    margin-top: 60px;
+}
+/* =============================================
+   CORRECTION DU PROBLÈME DE SCROLL - SCOLARITÉ
+   ============================================= */
+
+/* Retire la limitation de hauteur du body */
+html, body {
+    background-color: white;
+    margin: 0;
+    padding: 0;
+    height: auto !important; /* CHANGEMENT ICI */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Container principal flexible */
+.main-container {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    min-height: calc(100vh - 200px); /* Espace pour le footer */
+}
+
+/* Dashboard sans limitation de hauteur */
+.dashboard {
+    flex: 1;
+    padding: 20px;
+    margin-bottom: 0;
+    height: auto !important; /* CHANGEMENT ICI */
+    max-height: none !important; /* CHANGEMENT ICI */
+    overflow: visible !important; /* CHANGEMENT ICI */
+}
+
+/* Section 2 complètement visible */
+.section2 {
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-bottom: 50px; /* Espace en bas */
+}
+
+/* État des paiements */
+.etat-des-paiements {
+    background-color: azure;
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+    width: auto;
+    height: 90px;
+    border-radius: 30px;
+    margin-top: 60px;
+    display: flex;
+    align-items: center;
+}
+
+/* Container des tableaux - DOIT ÊTRE VISIBLE */
+#etudiantsParStatut {
+    padding: 0 30px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    width: 100%;
+}
+
+/* Sections des tableaux */
+#etudiantsParStatut > div {
+    margin-bottom: 30px;
+    width: 100%;
+    height: auto !important;
+}
+
+/* Tableaux sans limitation */
+#etudiantsParStatut table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: visible;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+/* Stats grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, auto));
+    gap: 6px;
+    justify-content: center;
+}
+
+/* Search bar */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-right: 50px;
+    margin-left: 30px;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 250px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.search-bar button {
+    padding: 10px 20px;
+}
+
+/* Card sans height fixe */
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-top: 20px;
+    margin-bottom: 20px;
+    max-height: none !important; /* CHANGEMENT ICI */
+    height: auto !important;
+    overflow: visible !important; /* CHANGEMENT ICI */
+}
+
+/* Footer reste en bas */
+footer {
+    width: 100%;
+    background: #222;
+    color: #fff;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: auto; /* Pousse le footer en bas */
+}
+
+/* EMPÊCHE LE SCROLL HORIZONTAL */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100%;
+}
+
+.main-container {
+    overflow-x: hidden !important;
+    max-width: 100%;
+}
+
+.dashboard {
+    overflow-x: hidden !important;
+    max-width: 100%;
+}
+
+.section2 {
+    overflow-x: hidden !important;
+    max-width: 100%;
+}
+
+#etudiantsParStatut {
+    overflow-x: hidden !important;
+    max-width: 100%;
+}
+
+/* Tables responsives sans scroll horizontal de la page */
+#etudiantsParStatut table {
+    max-width: 100%;
+    table-layout: auto;
+}
+
+/* Assure que rien ne dépasse */
+* {
+    box-sizing: border-box;
+}
+
+
+
+
+
+

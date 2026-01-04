@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link rel="stylesheet" href="administrateur-css.css">
+    <title>Administrateur</title>
+</head>
+<body>
+    
+<div class="main-container">
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <h3 class="hautMenu">ESPACE ADMIN</h3>
+        <hr class="separator">
+        <ul>
+            <li><a href="administrateur.html"><i class="fas fa-tachometer-alt"></i> Tableau De Bord</a></li>
+            <li><a href="eleves.html"><i class="fas fa-user-graduate"></i> Eleves</a></li>
+            <li><a href="scolarite.html"><i class="fas fa-file-invoice"></i> Scolarite</a></li>
+            <li><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i> Enseignants</a></li>
+            <li><a href="cours.html"><i class="fas fa-book"></i> Cours</a></li>
+            <li><a href="classe.html"><i class="fas fa-users"></i> Classe</a></li>
+            <li><a href="emploi-du-temps.html"><i class="fas fa-calendar-alt"></i> Emploi Du Temps</a></li>
+        </ul>
+    </div>
+
+
+ <div class="dashboard">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="date-info">
+                <span class="date-text" id="current-date"></span>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <div class="user-info">
+                <span class="username">Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+<footer>
+    <div class="footer-container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Adresse : SUP'PTIC, Yaounde, Cameroun</p>
+            <p>Téléphone : +237 000 00 00 00</p>
+            <p>Email : contact@monsite.com</p>
+        </div>
+
+        <!-- Colonne 2 : Liens utiles -->
+        <div class="footer-column">
+            <h4>Liens utiles</h4>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Tableau de Bord</a></li>
+                <li><a href="#">Élèves</a></li>
+                <li><a href="#">Professeurs</a></li>
+                <li><a href="#">Cours</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Réseaux sociaux -->
+        <div class="footer-column">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Mon Site. Tous droits réservés.
+    </div>
+</footer>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+});
+</script>
+
+</body>
+</html>

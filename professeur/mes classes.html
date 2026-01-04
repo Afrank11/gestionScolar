@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link rel="stylesheet" href="mes classes.css">
+    <title>professeur</title>
+</head>
+<body>
+    
+<div class="main-container">
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <h3 class="hautMenu">ESPACE PROFESSEUR</h3>
+        <hr class="separator">
+        <ul>
+            <li><a href="mes classes.html"><i class="fas fa-tachometer-alt"></i>Mes Classes</a></li>
+            <li><a href="saisie notes.html"><i class="fas fa-user-graduate"></i>Saisie Notes</a></li>
+        </ul>
+    </div>
+
+
+ <div class="dashboard">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="date-info">
+                <span class="date-text" id="current-date"></span>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <div class="user-info">
+                <span class="username">Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+        </div>
+
+
+        <div class="conteneur">
+
+            <div class="section-header">
+                <span style="padding: 20px; font-size: 20px;">Mes classes</span>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+<footer>
+    <div class="footer-container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Adresse : SUP'PTIC, Yaounde, Cameroun</p>
+            <p>Téléphone : +237 000 00 00 00</p>
+            <p>Email : contact@monsite.com</p>
+        </div>
+
+        <!-- Colonne 2 : Liens utiles -->
+        <div class="footer-column">
+            <h4>Liens utiles</h4>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Tableau de Bord</a></li>
+                <li><a href="#">Élèves</a></li>
+                <li><a href="#">Professeurs</a></li>
+                <li><a href="#">Cours</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Réseaux sociaux -->
+        <div class="footer-column">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Mon Site. Tous droits réservés.
+    </div>
+</footer>
+
+
+<script>
+    // =============================================
+// DONNÉES - Professeur connecté
+// =============================================
+var professeurConnecte = {
+    id: 1,
+    matricule: 'ENS000001',
+    nom: 'Mbarga',
+    prenom: 'Jean',
+    email: 'jean.mbarga@supptic.com',
+    telephone: '+237 690 00 00 01'
+};
+
+// =============================================
+// DONNÉES - Classes et matières du professeur
+// =============================================
+var mesClasses = [
+    {
+        id: 1,
+        nom: 'ITT 3 - IR',
+        niveau: 'Licence 3',
+        effectif: 35,
+        matieres: ['Mathématiques', 'Physique'],
+        salle: 'Salle A12',
+        emploiDuTemps: [
+            { jour: 'Lundi', horaire: '08h00 - 10h00', matiere: 'Mathématiques' },
+            { jour: 'Mercredi', horaire: '14h00 - 16h00', matiere: 'Physique' }
+        ]
+    },
+    {
+        id: 2,
+        nom: 'ITT 2',
+        niveau: 'Licence 2',
+        effectif: 42,
+        matieres: ['Mathématiques'],
+        salle: 'Salle B05',
+        emploiDuTemps: [
+            { jour: 'Mardi', horaire: '10h00 - 12h00', matiere: 'Mathématiques' },
+            { jour: 'Jeudi', horaire: '08h00 - 10h00', matiere: 'Mathématiques' }
+        ]
+    },
+    {
+        id: 3,
+        nom: 'Master 1 Ingénieur',
+        niveau: 'Master 1',
+        effectif: 28,
+        matieres: ['Physique Avancée'],
+        salle: 'Amphi 1',
+        emploiDuTemps: [
+            { jour: 'Vendredi', horaire: '14h00 - 17h00', matiere: 'Physique Avancée' }
+        ]
+    }
+];
+
+// Liste des étudiants par classe (exemple)
+var etudiantsParClasse = {
+    1: [ // ITT 3 - IR
+        {id: 1, matricule: 'STD000001', nom: 'Dupont', prenom: 'Jean', email: 'jean@email.com'},
+        {id: 2, matricule: 'STD000002', nom: 'Martin', prenom: 'Marie', email: 'marie@email.com'},
+        {id: 3, matricule: 'STD000003', nom: 'Kamga', prenom: 'Paul', email: 'paul@email.com'}
+    ],
+    2: [ // ITT 2
+        {id: 4, matricule: 'STD000004', nom: 'Ngo', prenom: 'Alice', email: 'alice@email.com'},
+        {id: 5, matricule: 'STD000005', nom: 'Fotso', prenom: 'Patrick', email: 'patrick@email.com'}
+    ],
+    3: [ // Master 1
+        {id: 6, matricule: 'STD000006', nom: 'Bella', prenom: 'Sophie', email: 'sophie@email.com'},
+        {id: 7, matricule: 'STD000007', nom: 'Tchuente', prenom: 'Eric', email: 'eric@email.com'}
+    ]
+};
+
+// =============================================
+// AFFICHER LE RÉSUMÉ DU PROFESSEUR
+// =============================================
+function afficherResumeProfesseur() {
+    var conteneur = document.querySelector('.conteneur');
+    if (!conteneur) return;
+    
+    // Créer la carte de résumé
+    var resumeCard = document.createElement('div');
+    resumeCard.style.cssText = 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; margin: 20px 30px; box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);';
+    
+    var totalMatieres = new Set();
+    var totalHeures = 0;
+    mesClasses.forEach(function(c) {
+        c.matieres.forEach(function(m) { totalMatieres.add(m); });
+        totalHeures += c.emploiDuTemps.length * 2; // Approximation
+    });
+    
+    resumeCard.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <div>
+                <div style="opacity: 0.9; font-size: 14px; margin-bottom: 5px;">Professeur</div>
+                <div style="font-size: 22px; font-weight: 700;">${professeurConnecte.prenom} ${professeurConnecte.nom}</div>
+                <div style="opacity: 0.8; font-size: 13px;">${professeurConnecte.matricule}</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="opacity: 0.9; font-size: 14px; margin-bottom: 5px;">Classes</div>
+                <div style="font-size: 28px; font-weight: 700;">${mesClasses.length}</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="opacity: 0.9; font-size: 14px; margin-bottom: 5px;">Matières</div>
+                <div style="font-size: 28px; font-weight: 700;">${totalMatieres.size}</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="opacity: 0.9; font-size: 14px; margin-bottom: 5px;">Étudiants</div>
+                <div style="font-size: 28px; font-weight: 700;">${mesClasses.reduce(function(sum, c) { return sum + c.effectif; }, 0)}</div>
+            </div>
+        </div>
+    `;
+    
+    conteneur.appendChild(resumeCard);
+}
+
+// =============================================
+// AFFICHER MES CLASSES EN CARTES
+// =============================================
+function afficherMesClasses() {
+    var dashboard = document.querySelector('.dashboard');
+    var conteneur = document.querySelector('.conteneur');
+    
+    // Créer le conteneur des classes
+    var classesContainer = document.createElement('div');
+    classesContainer.id = 'classesContainer';
+    classesContainer.style.cssText = 'padding: 0 30px; margin-top: 30px;';
+    
+    // Barre de recherche
+    var searchBar = document.createElement('div');
+    searchBar.style.cssText = 'margin-bottom: 25px; display: flex; gap: 15px; align-items: center;';
+    searchBar.innerHTML = `
+        <input type="text" id="searchClasse" placeholder="Rechercher une classe ou matière..." style="flex: 1; padding: 12px 20px; border: 2px solid #e0e0e0; border-radius: 25px; font-size: 15px;" onkeyup="rechercherClasse()">
+        <select id="filterMatiere" style="padding: 12px 20px; border: 2px solid #e0e0e0; border-radius: 25px; cursor: pointer; font-size: 15px;" onchange="filtrerParMatiere()">
+            <option value="">Toutes les matières</option>
+            ${Array.from(new Set(mesClasses.flatMap(function(c) { return c.matieres; }))).map(function(m) {
+                return '<option value="' + m + '">' + m + '</option>';
+            }).join('')}
+        </select>
+    `;
+    classesContainer.appendChild(searchBar);
+    
+    // Grille de cartes
+    var grid = document.createElement('div');
+    grid.id = 'classesGrid';
+    grid.style.cssText = 'display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px;';
+    
+    mesClasses.forEach(function(classe) {
+        var card = creerCarteClasse(classe);
+        grid.appendChild(card);
+    });
+    
+    classesContainer.appendChild(grid);
+    
+    if (conteneur.nextSibling) {
+        dashboard.insertBefore(classesContainer, conteneur.nextSibling);
+    } else {
+        dashboard.appendChild(classesContainer);
+    }
+}
+
+// =============================================
+// CRÉER UNE CARTE CLASSE
+// =============================================
+function creerCarteClasse(classe) {
+    var card = document.createElement('div');
+    card.className = 'classe-card';
+    card.style.cssText = 'background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; transition: all 0.3s; cursor: pointer; border: 2px solid transparent;';
+    card.onmouseover = function() { 
+        this.style.transform = 'translateY(-5px)'; 
+        this.style.boxShadow = '0 8px 25px rgba(102, 126, 234, 0.3)';
+        this.style.borderColor = '#667eea';
+    };
+    card.onmouseout = function() { 
+        this.style.transform = 'translateY(0)'; 
+        this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+        this.style.borderColor = 'transparent';
+    };
+    
+    // Header de la carte
+    var header = document.createElement('div');
+    header.style.cssText = 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px;';
+    header.innerHTML = `
+        <h3 style="margin: 0 0 5px 0; font-size: 20px;">${classe.nom}</h3>
+        <div style="opacity: 0.9; font-size: 14px;">${classe.niveau}</div>
+    `;
+    card.appendChild(header);
+    
+    // Corps de la carte
+    var body = document.createElement('div');
+    body.style.cssText = 'padding: 20px;';
+    
+    // Matières enseignées
+    var matieresHTML = classe.matieres.map(function(m) {
+        return '<span style="background: #e3f2fd; color: #1976d2; padding: 6px 12px; border-radius: 20px; font-size: 13px; display: inline-block; margin: 3px;">' + m + '</span>';
+    }).join(' ');
+    
+    body.innerHTML = `
+        <div style="margin-bottom: 15px;">
+            <div style="color: #999; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Matières enseignées</div>
+            <div>${matieresHTML}</div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+            <div>
+                <div style="color: #999; font-size: 12px; margin-bottom: 3px;">Effectif</div>
+                <div style="font-size: 18px; font-weight: 600; color: #333;"><i class="fas fa-users" style="color: #667eea; margin-right: 5px;"></i>${classe.effectif} étudiants</div>
+            </div>
+            <div>
+                <div style="color: #999; font-size: 12px; margin-bottom: 3px;">Salle</div>
+                <div style="font-size: 18px; font-weight: 600; color: #333;"><i class="fas fa-door-open" style="color: #667eea; margin-right: 5px;"></i>${classe.salle}</div>
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <div style="color: #999; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Emploi du temps</div>
+            ${classe.emploiDuTemps.map(function(et) {
+                return '<div style="background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;"><div><strong style="color: #667eea;">' + et.jour + '</strong> - ' + et.matiere + '</div><div style="color: #666; font-size: 13px;">' + et.horaire + '</div></div>';
+            }).join('')}
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button onclick="voirListeEtudiants(${classe.id})" style="flex: 1; background: #667eea; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;" onmouseover="this.style.background='#5568d3'" onmouseout="this.style.background='#667eea'">
+                <i class="fas fa-list"></i> Liste des étudiants
+            </button>
+            <button onclick="voirDetailsClasse(${classe.id})" style="flex: 1; background: white; color: #667eea; border: 2px solid #667eea; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;" onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='white'">
+                <i class="fas fa-info-circle"></i> Détails
+            </button>
+        </div>
+    `;
+    
+    card.appendChild(body);
+    return card;
+}
+
+// =============================================
+// VOIR LA LISTE DES ÉTUDIANTS
+// =============================================
+function voirListeEtudiants(classeId) {
+    var classe = mesClasses.find(function(c) { return c.id === classeId; });
+    if (!classe) return;
+    
+    var etudiants = etudiantsParClasse[classeId] || [];
+    
+    // Créer le modal
+    var modal = document.createElement('div');
+    modal.id = 'modalEtudiants';
+    modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; overflow-y: auto; padding: 20px;';
+    
+    var modalContent = document.createElement('div');
+    modalContent.style.cssText = 'background: white; padding: 0; border-radius: 15px; width: 800px; max-width: 90%; box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto;';
+    
+    var header = document.createElement('div');
+    header.style.cssText = 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px 15px 0 0; position: sticky; top: 0; z-index: 1;';
+    header.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2 style="margin: 0 0 5px 0; font-size: 24px;"><i class="fas fa-users"></i> ${classe.nom}</h2>
+                <div style="opacity: 0.9; font-size: 14px;">${etudiants.length} étudiant${etudiants.length > 1 ? 's' : ''}</div>
+            </div>
+            <button onclick="fermerModal()" style="background: none; border: none; font-size: 28px; cursor: pointer; color: white; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">&times;</button>
+        </div>
+    `;
+    modalContent.appendChild(header);
+    
+    var body = document.createElement('div');
+    body.style.cssText = 'padding: 25px;';
+    
+    if (etudiants.length === 0) {
+        body.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">Aucun étudiant dans cette classe</p>';
+    } else {
+        var table = document.createElement('table');
+        table.style.cssText = 'width: 100%; border-collapse: collapse;';
+        
+        table.innerHTML = `
+            <thead>
+                <tr style="background: #f8f9fa;">
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Matricule</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Nom Complet</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0;">Email</th>
+                </tr>
+            </thead>
+        `;
+        
+        var tbody = document.createElement('tbody');
+        etudiants.forEach(function(e) {
+            var row = document.createElement('tr');
+            row.style.borderBottom = '1px solid #f0f0f0';
+            row.style.transition = 'background 0.2s';
+            row.onmouseover = function() { this.style.background = '#f8f9fa'; };
+            row.onmouseout = function() { this.style.background = 'white'; };
+            
+            row.innerHTML = `
+                <td style="padding: 12px; color: #667eea; font-weight: 600;">${e.matricule}</td>
+                <td style="padding: 12px; color: #333; font-weight: 600;">${e.nom} ${e.prenom}</td>
+                <td style="padding: 12px; color: #666;">${e.email}</td>
+            `;
+            tbody.appendChild(row);
+        });
+        
+        table.appendChild(tbody);
+        body.appendChild(table);
+    }
+    
+    modalContent.appendChild(body);
+    modal.appendChild(modalContent);
+    document.body.appendChild(modal);
+}
+
+// =============================================
+// VOIR DÉTAILS DE LA CLASSE
+// =============================================
+function voirDetailsClasse(classeId) {
+    var classe = mesClasses.find(function(c) { return c.id === classeId; });
+    if (!classe) return;
+    
+    var details = `
+Classe: ${classe.nom}
+Niveau: ${classe.niveau}
+Effectif: ${classe.effectif} étudiants
+Salle: ${classe.salle}
+
+Matières enseignées:
+${classe.matieres.map(function(m) { return '  • ' + m; }).join('\n')}
+
+Emploi du temps:
+${classe.emploiDuTemps.map(function(et) { return '  • ' + et.jour + ' : ' + et.horaire + ' - ' + et.matiere; }).join('\n')}
+    `;
+    
+    alert(details);
+}
+
+// =============================================
+// RECHERCHE CLASSE
+// =============================================
+function rechercherClasse() {
+    var term = document.getElementById('searchClasse').value.toLowerCase();
+    var cards = document.querySelectorAll('.classe-card');
+    
+    cards.forEach(function(card) {
+        var text = card.textContent.toLowerCase();
+        if (text.includes(term) || term === '') {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+// =============================================
+// FILTRER PAR MATIÈRE
+// =============================================
+function filtrerParMatiere() {
+    var matiere = document.getElementById('filterMatiere').value;
+    
+    if (matiere === '') {
+        afficherToutesLesClasses();
+    } else {
+        var classesFiltrees = mesClasses.filter(function(c) {
+            return c.matieres.includes(matiere);
+        });
+        
+        var grid = document.getElementById('classesGrid');
+        grid.innerHTML = '';
+        
+        classesFiltrees.forEach(function(classe) {
+            var card = creerCarteClasse(classe);
+            grid.appendChild(card);
+        });
+    }
+}
+
+function afficherToutesLesClasses() {
+    var grid = document.getElementById('classesGrid');
+    grid.innerHTML = '';
+    
+    mesClasses.forEach(function(classe) {
+        var card = creerCarteClasse(classe);
+        grid.appendChild(card);
+    });
+}
+
+// =============================================
+// FERMER MODAL
+// =============================================
+function fermerModal() {
+    var modal = document.getElementById('modalEtudiants');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+// =============================================
+// FONCTIONS POUR LE BACKEND
+// =============================================
+function chargerMesClasses() {
+    // TODO: Remplacer par un appel API
+    // fetch('/api/professeurs/' + professeurConnecte.id + '/classes')
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         mesClasses = data;
+    //         afficherMesClasses();
+    //     });
+    
+    afficherResumeProfesseur();
+    afficherMesClasses();
+}
+
+// =============================================
+// INITIALISATION
+// =============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Date
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+    
+    // Mettre à jour le nom du professeur dans le header
+    var username = document.querySelector('.username');
+    if (username) {
+        username.textContent = professeurConnecte.prenom + ' ' + professeurConnecte.nom;
+    }
+    
+    // Charger les classes du professeur
+    chargerMesClasses();
+});
+</script>
+
+</body>
+</html>

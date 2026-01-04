@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link rel="stylesheet" href="administrateur-css.css">
+     <link rel="stylesheet" href="emploi-du-temps.css">
+    <title>Administrateur</title>
+</head>
+<body>
+    
+<div class="main-container">
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <h3 class="hautMenu">ESPACE ADMIN</h3>
+        <hr class="separator">
+        <ul>
+            <li><a href="administrateur.html"><i class="fas fa-tachometer-alt"></i> Tableau De Bord</a></li>
+            <li><a href="eleves.html"><i class="fas fa-user-graduate"></i> Eleves</a></li>
+            <li><a href="scolarite.html"><i class="fas fa-file-invoice"></i> Scolarite</a></li>
+            <li><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i> Enseignants</a></li>
+            <li><a href="classe.html"><i class="fas fa-users"></i> Classe</a></li>
+            <li><a href="emploi-du-temps.html"><i class="fas fa-calendar-alt"></i> Emploi Du Temps</a></li>
+        </ul>
+    </div>
+
+
+ <div class="dashboard">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="date-info">
+                <span class="date-text" id="current-date"></span>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <div class="user-info">
+                <span class="username">Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+        </div>
+
+        <!-- GESTION DES Emplois du temps -->
+            <div id="admin-classes" class="page-section">
+                <div class="card">
+                    <h2>Liste Des Emplois Du Temps</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Rechercher..." id="searchClasse" onkeyup="rechercherClasse()">
+                        <button class="btn-primary" onclick="ouvrirModal('classe')">+ creer un emploi du temps</button>
+                    </div>
+                    
+                    <div id="classesListe"></div>
+                </div>
+            </div>
+        </div>
+     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+<footer>
+    <div class="footer-container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Adresse : SUP'PTIC, Yaounde, Cameroun</p>
+            <p>Téléphone : +237 000 00 00 00</p>
+            <p>Email : contact@monsite.com</p>
+        </div>
+
+        <!-- Colonne 2 : Liens utiles -->
+        <div class="footer-column">
+            <h4>Liens utiles</h4>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Tableau de Bord</a></li>
+                <li><a href="#">Élèves</a></li>
+                <li><a href="#">Professeurs</a></li>
+                <li><a href="#">Cours</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Réseaux sociaux -->
+        <div class="footer-column">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Mon Site. Tous droits réservés.
+    </div>
+</footer>
+
+
+<script>
+    // =============================================
+// DONNÉES - Emplois du temps
+// =============================================
+var emploisDuTemps = [
+    // Exemples de données (viendront de la base de données)
+    {
+        id: 1, 
+        classe: 'ITT 3 - IR', 
+        anneeAcademique: '2024-2025',
+        semestre: 'Semestre 1',
+        cours: [
+            {jour: 'Lundi', heureDebut: '08h00', heureFin: '10h00', matiere: 'Programmation Java', professeur: 'Prof. Kamga', salle: 'A12'},
+            {jour: 'Lundi', heureDebut: '10h00', heureFin: '12h00', matiere: 'Réseaux', professeur: 'Prof. Nguema', salle: 'A15'},
+            {jour: 'Mardi', heureDebut: '08h00', heureFin: '10h00', matiere: 'Base de Données', professeur: 'Prof. Martin', salle: 'B05'},
+            {jour: 'Mercredi', heureDebut: '08h00', heureFin: '10h00', matiere: 'Programmation Java', professeur: 'Prof. Kamga', salle: 'A12'},
+            {jour: 'Jeudi', heureDebut: '10h00', heureFin: '12h00', matiere: 'Génie Logiciel', professeur: 'Prof. Ateba', salle: 'B12'},
+            {jour: 'Vendredi', heureDebut: '08h00', heureFin: '10h00', matiere: 'Anglais', professeur: 'Prof. Smith', salle: 'C08'}
+        ]
+    },
+    {
+        id: 2, 
+        classe: 'ITT 2', 
+        anneeAcademique: '2024-2025',
+        semestre: 'Semestre 1',
+        cours: [
+            {jour: 'Lundi', heureDebut: '08h00', heureFin: '10h00', matiere: 'Algorithmique', professeur: 'Prof. Kamga', salle: 'A10'},
+            {jour: 'Mardi', heureDebut: '10h00', heureFin: '12h00', matiere: 'Mathématiques', professeur: 'Prof. Mbala', salle: 'B08'}
+        ]
+    }
+];
+
+var classes = [
+    {id: 1, nom: 'ITT 1'},
+    {id: 2, nom: 'ITT 2'},
+    {id: 3, nom: 'ITT 3 - IR'},
+    {id: 4, nom: 'ITT 3 - RT'},
+    {id: 5, nom: 'ITT 3 - RC'},
+    {id: 6, nom: 'Master 1 Ingénieur'},
+    {id: 7, nom: 'Master 2 Ingénieur - Sécurité'},
+    {id: 8, nom: 'Master 2 Ingénieur - Télécom'},
+    {id: 9, nom: 'Inspecteur Niveau 1'},
+    {id: 10, nom: 'Inspecteur Niveau 2'},
+    {id: 11, nom: 'Inspecteur Niveau 3'},
+    {id: 12, nom: 'Inspecteur Master 1'},
+    {id: 13, nom: 'Inspecteur Master 2'}
+];
+
+var editId = null;
+
+// =============================================
+// AFFICHAGE DES EMPLOIS DU TEMPS
+// =============================================
+function afficherEmploisDuTemps() {
+    var container = document.getElementById('classesListe');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    if (emploisDuTemps.length === 0) {
+        var emptyMsg = document.createElement('div');
+        emptyMsg.style.textAlign = 'center';
+        emptyMsg.style.padding = '40px';
+        emptyMsg.style.color = '#999';
+        emptyMsg.innerHTML = '<i class="fas fa-calendar-times" style="font-size: 48px; margin-bottom: 15px;"></i><p style="font-size: 18px;">Aucun emploi du temps créé</p>';
+        container.appendChild(emptyMsg);
+        return;
+    }
+    
+    emploisDuTemps.forEach(function(emploi) {
+        var card = document.createElement('div');
+        card.className = 'emploi-card';
+        card.style.background = 'white';
+        card.style.borderRadius = '12px';
+        card.style.padding = '25px';
+        card.style.marginBottom = '20px';
+        card.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)';
+        card.style.transition = 'transform 0.3s, box-shadow 0.3s';
+        card.style.borderLeft = '5px solid #667eea';
+        card.style.cursor = 'pointer';
+        
+        card.onmouseover = function() {
+            this.style.transform = 'translateY(-3px)';
+            this.style.boxShadow = '0 5px 20px rgba(0,0,0,0.12)';
+        };
+        
+        card.onmouseout = function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)';
+        };
+        
+        var html = '<div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">';
+        html += '<div>';
+        html += '<h3 style="color: #333; margin: 0 0 8px 0; font-size: 20px;"><i class="fas fa-graduation-cap" style="color: #667eea; margin-right: 8px;"></i>' + emploi.classe + '</h3>';
+        html += '<p style="color: #666; margin: 0; font-size: 14px;"><i class="fas fa-calendar" style="margin-right: 5px;"></i>' + emploi.anneeAcademique + ' • ' + emploi.semestre + '</p>';
+        html += '<p style="color: #666; margin: 5px 0 0 0; font-size: 14px;"><i class="fas fa-book" style="margin-right: 5px;"></i>' + emploi.cours.length + ' cours programmés</p>';
+        html += '</div>';
+        html += '<div class="action-buttons" style="display: flex; gap: 8px;">';
+        html += '<button class="btn-view" onclick="voirEmploi(' + emploi.id + ')" style="padding: 8px 15px; background: #2196F3; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;"><i class="fas fa-eye"></i> Voir</button>';
+        html += '<button class="btn-edit" onclick="modifierEmploi(' + emploi.id + ')" style="padding: 8px 15px; background: #4CAF50; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;"><i class="fas fa-edit"></i> Modifier</button>';
+        html += '<button class="btn-delete" onclick="supprimerEmploi(' + emploi.id + ')" style="padding: 8px 15px; background: #f44336; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;"><i class="fas fa-trash"></i> Supprimer</button>';
+        html += '<button class="btn-print" onclick="imprimerEmploi(' + emploi.id + ')" style="padding: 8px 15px; background: #ff9800; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;"><i class="fas fa-print"></i> Imprimer</button>';
+        html += '</div>';
+        html += '</div>';
+        
+        // Mini aperçu des cours
+        html += '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px;">';
+        html += '<h4 style="margin: 0 0 10px 0; color: #555; font-size: 14px;">📚 Aperçu des cours:</h4>';
+        html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">';
+        
+        // Afficher les 4 premiers cours
+        var coursApercu = emploi.cours.slice(0, 4);
+        coursApercu.forEach(function(cours) {
+            html += '<div style="background: white; padding: 10px; border-radius: 6px; border-left: 3px solid #667eea;">';
+            html += '<strong style="color: #667eea; font-size: 13px;">' + cours.jour + '</strong>';
+            html += '<p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">' + cours.heureDebut + ' - ' + cours.heureFin + '</p>';
+            html += '<p style="margin: 3px 0 0 0; font-size: 12px; color: #333;">' + cours.matiere + '</p>';
+            html += '</div>';
+        });
+        
+        if (emploi.cours.length > 4) {
+            html += '<div style="background: white; padding: 10px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #667eea; font-weight: bold;">+' + (emploi.cours.length - 4) + ' cours</div>';
+        }
+        
+        html += '</div>';
+        html += '</div>';
+        
+        card.innerHTML = html;
+        container.appendChild(card);
+    });
+}
+
+// =============================================
+// VOIR EMPLOI DU TEMPS COMPLET
+// =============================================
+function voirEmploi(id) {
+    var emploi = emploisDuTemps.find(function(e) { return e.id === id; });
+    if (!emploi) return;
+    
+    // Créer une modal pour afficher l'emploi du temps complet
+    var modal = document.createElement('div');
+    modal.style.position = 'fixed';
+    modal.style.top = '0';
+    modal.style.left = '0';
+    modal.style.right = '0';
+    modal.style.bottom = '0';
+    modal.style.background = 'rgba(0,0,0,0.5)';
+    modal.style.display = 'flex';
+    modal.style.alignItems = 'center';
+    modal.style.justifyContent = 'center';
+    modal.style.zIndex = '1000';
+    modal.style.padding = '20px';
+    
+    var modalContent = document.createElement('div');
+    modalContent.style.background = 'white';
+    modalContent.style.borderRadius = '12px';
+    modalContent.style.padding = '30px';
+    modalContent.style.maxWidth = '1200px';
+    modalContent.style.width = '100%';
+    modalContent.style.maxHeight = '90vh';
+    modalContent.style.overflowY = 'auto';
+    
+    var html = '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px;">';
+    html += '<div>';
+    html += '<h2 style="margin: 0; color: #333;">📅 Emploi du Temps - ' + emploi.classe + '</h2>';
+    html += '<p style="color: #666; margin: 5px 0 0 0;">' + emploi.anneeAcademique + ' • ' + emploi.semestre + '</p>';
+    html += '</div>';
+    html += '<button onclick="this.closest(\'.modal-emploi\').remove()" style="background: #f44336; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;"><i class="fas fa-times"></i> Fermer</button>';
+    html += '</div>';
+    
+    // Créer le tableau de l'emploi du temps
+    html += '<table style="width: 100%; border-collapse: collapse; margin-top: 20px;">';
+    html += '<thead><tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;"><th style="padding: 15px; text-align: left;">Jour</th><th style="padding: 15px; text-align: left;">Horaire</th><th style="padding: 15px; text-align: left;">Matière</th><th style="padding: 15px; text-align: left;">Professeur</th><th style="padding: 15px; text-align: left;">Salle</th></tr></thead>';
+    html += '<tbody>';
+    
+    var jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+    var couleurs = ['#E3F2FD', '#E8F5E9', '#FFF3E0', '#F3E5F5', '#FFE0B2', '#D1ECF1'];
+    
+    jours.forEach(function(jour, index) {
+        var coursJour = emploi.cours.filter(function(c) { return c.jour === jour; });
+        
+        if (coursJour.length > 0) {
+            coursJour.forEach(function(cours, i) {
+                html += '<tr style="background: ' + (i % 2 === 0 ? 'white' : '#f8f9fa') + '; border-bottom: 1px solid #e0e0e0;">';
+                if (i === 0) {
+                    html += '<td rowspan="' + coursJour.length + '" style="padding: 15px; font-weight: bold; background: ' + couleurs[index] + '; color: #333; border-right: 2px solid white;">' + jour + '</td>';
+                }
+                html += '<td style="padding: 15px; color: #666;">' + cours.heureDebut + ' - ' + cours.heureFin + '</td>';
+                html += '<td style="padding: 15px; font-weight: bold; color: #667eea;">' + cours.matiere + '</td>';
+                html += '<td style="padding: 15px; color: #666;">' + cours.professeur + '</td>';
+                html += '<td style="padding: 15px; color: #666;">' + cours.salle + '</td>';
+                html += '</tr>';
+            });
+        } else {
+            html += '<tr style="background: #f8f9fa; border-bottom: 1px solid #e0e0e0;">';
+            html += '<td style="padding: 15px; font-weight: bold; background: ' + couleurs[index] + '; color: #333;">' + jour + '</td>';
+            html += '<td colspan="4" style="padding: 15px; text-align: center; color: #999; font-style: italic;">Pas de cours</td>';
+            html += '</tr>';
+        }
+    });
+    
+    html += '</tbody></table>';
+    
+    modalContent.innerHTML = html;
+    modal.appendChild(modalContent);
+    modal.className = 'modal-emploi';
+    
+    modal.onclick = function(e) {
+        if (e.target === modal) {
+            modal.remove();
+        }
+    };
+    
+    document.body.appendChild(modal);
+}
+
+// =============================================
+// CRÉER/MODIFIER EMPLOI DU TEMPS
+// =============================================
+function ouvrirModal(type) {
+    alert('Fonctionnalité de création d\'emploi du temps.\n\nPour créer un emploi du temps, vous devrez :\n\n1. Sélectionner une classe\n2. Choisir l\'année académique et le semestre\n3. Ajouter les cours un par un avec :\n   - Jour de la semaine\n   - Horaire (début et fin)\n   - Matière\n   - Professeur\n   - Salle\n\nCette fonctionnalité sera connectée au backend pour la sauvegarde.');
+}
+
+function modifierEmploi(id) {
+    var emploi = emploisDuTemps.find(function(e) { return e.id === id; });
+    alert('Modification de l\'emploi du temps de : ' + emploi.classe + '\n\nCette fonctionnalité sera disponible avec le backend.');
+}
+
+// =============================================
+// SUPPRIMER EMPLOI DU TEMPS
+// =============================================
+function supprimerEmploi(id) {
+    var emploi = emploisDuTemps.find(function(e) { return e.id === id; });
+    
+    if (confirm('Êtes-vous sûr de vouloir supprimer l\'emploi du temps de ' + emploi.classe + ' ?')) {
+        emploisDuTemps = emploisDuTemps.filter(function(e) { return e.id !== id; });
+        afficherEmploisDuTemps();
+        alert('Emploi du temps supprimé avec succès !');
+    }
+}
+
+// =============================================
+// IMPRIMER EMPLOI DU TEMPS
+// =============================================
+function imprimerEmploi(id) {
+    var emploi = emploisDuTemps.find(function(e) { return e.id === id; });
+    if (!emploi) return;
+    
+    var printWindow = window.open('', '', 'height=600,width=800');
+    printWindow.document.write('<html><head><title>Emploi du Temps - ' + emploi.classe + '</title>');
+    printWindow.document.write('<style>');
+    printWindow.document.write('body { font-family: Arial, sans-serif; padding: 20px; }');
+    printWindow.document.write('h1 { color: #333; text-align: center; }');
+    printWindow.document.write('table { width: 100%; border-collapse: collapse; margin-top: 20px; }');
+    printWindow.document.write('th { background: #667eea; color: white; padding: 12px; text-align: left; }');
+    printWindow.document.write('td { border: 1px solid #ddd; padding: 10px; }');
+    printWindow.document.write('tr:nth-child(even) { background: #f8f9fa; }');
+    printWindow.document.write('.header { text-align: center; margin-bottom: 30px; }');
+    printWindow.document.write('.info { color: #666; font-size: 14px; }');
+    printWindow.document.write('</style></head><body>');
+    
+    printWindow.document.write('<div class="header">');
+    printWindow.document.write('<h1>Emploi du Temps</h1>');
+    printWindow.document.write('<p class="info">' + emploi.classe + ' • ' + emploi.anneeAcademique + ' • ' + emploi.semestre + '</p>');
+    printWindow.document.write('</div>');
+    
+    printWindow.document.write('<table>');
+    printWindow.document.write('<thead><tr><th>Jour</th><th>Horaire</th><th>Matière</th><th>Professeur</th><th>Salle</th></tr></thead>');
+    printWindow.document.write('<tbody>');
+    
+    var jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+    jours.forEach(function(jour) {
+        var coursJour = emploi.cours.filter(function(c) { return c.jour === jour; });
+        
+        if (coursJour.length > 0) {
+            coursJour.forEach(function(cours, i) {
+                printWindow.document.write('<tr>');
+                if (i === 0) {
+                    printWindow.document.write('<td rowspan="' + coursJour.length + '" style="font-weight: bold;">' + jour + '</td>');
+                }
+                printWindow.document.write('<td>' + cours.heureDebut + ' - ' + cours.heureFin + '</td>');
+                printWindow.document.write('<td style="font-weight: bold;">' + cours.matiere + '</td>');
+                printWindow.document.write('<td>' + cours.professeur + '</td>');
+                printWindow.document.write('<td>' + cours.salle + '</td>');
+                printWindow.document.write('</tr>');
+            });
+        } else {
+            printWindow.document.write('<tr><td style="font-weight: bold;">' + jour + '</td><td colspan="4" style="text-align: center; color: #999; font-style: italic;">Pas de cours</td></tr>');
+        }
+    });
+    
+    printWindow.document.write('</tbody></table>');
+    printWindow.document.write('</body></html>');
+    printWindow.document.close();
+    printWindow.print();
+}
+
+// =============================================
+// RECHERCHE
+// =============================================
+function rechercherClasse() {
+    var term = document.getElementById('searchClasse').value.toLowerCase();
+    var cards = document.querySelectorAll('#classesListe .emploi-card');
+    
+    cards.forEach(function(card) {
+        var text = card.textContent.toLowerCase();
+        if (text.includes(term) || term === '') {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+// =============================================
+// INITIALISATION
+// =============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Date
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+    
+    // Afficher les emplois du temps
+    afficherEmploisDuTemps();
+});
+</script>
+
+</body>
+</html>

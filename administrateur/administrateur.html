@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="administrateur-css.css">
+    <title>Administrateur</title>
+</head>
+
+<body>
+
+<div class="main-container">
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <h3 class="hautMenu">ESPACE ADMIN</h3>
+        <hr class="separator">
+        <ul>
+            <li><a href="administrateur.html"><i class="fas fa-tachometer-alt"></i> Tableau De Bord</a></li>
+            <li><a href="eleves.html"><i class="fas fa-user-graduate"></i> Eleves</a></li>
+            <li><a href="scolarite.html"><i class="fas fa-file-invoice"></i> Scolarite</a></li>
+            <li><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i> Enseignants</a></li>
+            <li><a href="classe.html"><i class="fas fa-users"></i> Classe</a></li>
+            <li><a href="emploi-du-temps.html"><i class="fas fa-calendar-alt"></i> Emploi Du Temps</a></li>
+        </ul>
+    </div>
+
+    <!-- DASHBOARD -->
+     
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="date-info">
+                <span class="date-text" id="current-date"></span>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <div class="user-info">
+                <span class="username">Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+        </div>
+
+        <!-- SECTION -->
+        <div class="dashboard-section">
+
+            <div class="section-header">
+                <span class="icon">📈</span>
+                <span>Vue d'ensemble</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card mini-card">
+                    <div class="icon">👨‍🎓</div>
+                    <h4>Total Étudiants</h4>
+                    <div class="value" id="totalEtu">—</div>
+                </div>
+
+                <div class="stat-card mini-card stat-card-info">
+                    <div class="icon">👨‍🏫</div>
+                    <h4>Total Professeurs</h4>
+                    <div class="value" id="totalProf">—</div>
+                </div>
+
+                <div class="stat-card mini-card stat-card-success">
+                    <div class="icon">📚</div>
+                    <h4>Nombre de Classes</h4>
+                    <div class="value" id="totalClasses">—</div>
+                </div>
+
+                <div class="stat-card mini-card">
+                    <div class="icon">📅</div>
+                    <h4>Année Académique</h4>
+                    <div class="value" id="anneeAcademique">—</div>
+                </div>
+
+            </div>
+        </div>
+
+    
+
+         <div class="section-header">
+        <span class="icon">💰</span>
+         <span>Situation Financière</span>
+    </div>
+
+<div class="stats-grid-finance">
+    <!-- Ligne 1 : 4 cartes -->
+    <div class="stat-card">
+        <div class="icon">💵</div>
+        <h3>Montant Total à Percevoir</h3>
+        <div class="number" id="montantTotal">0</div>
+        <div class="progress-bar">
+            <div class="progress-bar-fill" id="progressTotal" style="width: 100%"></div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-success success">
+        <div class="icon">✅</div>
+        <h3>Montant Déjà Payé</h3>
+        <div class="number" id="montantPaye">0</div>
+        <div class="progress-bar">
+            <div class="progress-bar-fill success" id="progressPaye"></div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-warning">
+        <div class="icon">⏳</div>
+        <h3>Montant En Attente</h3>
+        <div class="number" id="montantAttente">0</div>
+        <div class="progress-bar">
+            <div class="progress-bar-fill warning" id="progressAttente"></div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="icon">📊</div>
+        <h3>Taux de Recouvrement</h3>
+        <div class="number" id="tauxRecouvrement">0%</div>
+        <div class="progress-bar">
+            <div class="progress-bar-fill" id="progressTaux"></div>
+        </div>
+    </div>
+
+    <!-- Ligne 2 : 3 cartes (on laisse la première colonne vide pour aligner) -->
+    
+    <div class="stat-card stat-card-danger">
+        <div class="icon">❌</div>
+        <h3>N'ont Pas Payé</h3>
+        <div class="number" id="etudiantsNonPaye">0</div>
+        <small style="color: #666;">étudiants</small>
+    </div>
+    <div class="stat-card stat-card-warning">
+        <div class="icon">⚠️</div>
+        <h3>Paiement Partiel</h3>
+        <div class="number" id="etudiantsPartiel">0</div>
+        <small style="color: #666;">étudiants</small>
+    </div>
+    <div class="stat-card stat-card-success success">
+        <div class="icon">✔️</div>
+        <h3>À Jour</h3>
+        <div class="number" id="etudiantsAJour">0</div>
+        <small style="color: #666;">étudiants</small>
+    </div>
+    <div></div> <!-- espace vide -->
+</div>
+
+<!-- Statistiques Étudiants et Professeurs -->
+<div class="grid-2" style="margin-top: 30px; padding-left:300px;">
+
+     <div class="chart-container">
+        <div class="section-header" style="margin: 0 0 15px 0; border: none;">
+             <span class="icon">👨‍🎓</span>
+                 <span>Répartition des Étudiants</span>
+        </div>
+                     <div class="bar-chart" id="barChartClasses"></div>
+     </div>
+
+
+
+    <!-- Cadre 2 -->
+    <div class="chart-container">
+        <div class="section-header" style="margin: 0 0 15px 0; border: none;">
+            <span class="icon">👨‍🏫</span>
+            <span>Professeurs par Matière</span>
+        </div>
+
+        <div id="listeProfMatieres">
+            <!-- rempli par JS -->
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Alertes -->
+<div class="section-header">
+    <span class="icon">⚠️</span>
+    <span>Alertes et Notifications</span>
+</div>
+<div id="alertesContainer"></div>
+
+<!-- Activités Récentes -->
+<div class="section-header">
+    <span class="icon">📋</span>
+    <span>Activités Récentes</span>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Détails</th>
+            </tr>
+        </thead>
+        <tbody id="tbodyActivites">
+            <!-- Rempli par le backend -->
+        </tbody>
+    </table>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<footer>
+    <div class="footer-container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Adresse : SUP'PTIC, Yaounde, Cameroun</p>
+            <p>Téléphone : +237 000 00 00 00</p>
+            <p>Email : contact@monsite.com</p>
+        </div>
+
+        <!-- Colonne 2 : Liens utiles -->
+        <div class="footer-column">
+            <h4>Liens utiles</h4>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Tableau de Bord</a></li>
+                <li><a href="#">Élèves</a></li>
+                <li><a href="#">Professeurs</a></li>
+                <li><a href="#">Cours</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Réseaux sociaux -->
+        <div class="footer-column">
+            <h4>Suivez-nous</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Mon Site. Tous droits réservés.
+    </div>
+</footer>
+
+
+
+
+
+<!-- JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* =========================
+       DATE EN HAUT
+    ========================= */
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const today = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+    }
+
+    /* =========================
+       DONNÉES SIMULÉES (FRONT)
+       👉 seront remplacées par le backend
+    ========================= */
+
+    const dataStats = {
+        totalEtudiants: 120,
+        totalProfesseurs: 15,
+        totalClasses: 10,
+        anneeAcademique: "2025-2026"
+    };
+
+    const dataFinance = {
+        montantTotal: "60 000 000 FCFA",
+        montantPaye: "40 000 000 FCFA",
+        montantAttente: "20 000 000 FCFA",
+        tauxRecouvrement: "67%",
+        etudiantsNonPaye: 10,
+        etudiantsPartiel: 15,
+        etudiantsAJour: 95,
+        progressTotal: "100%",
+        progressPaye: "67%",
+        progressAttente: "33%",
+        progressTaux: "67%"
+    };
+
+    const classesData = [
+        { nom: "ITT 1", nbEtudiants: 20 },
+        { nom: "ITT 2", nbEtudiants: 25 },
+        { nom: "ITT 3 - IR", nbEtudiants: 15 },
+        { nom: "ITT 3 - RT", nbEtudiants: 10 },
+        { nom: "Master 1 Ingénieur", nbEtudiants: 20 },
+        { nom: "Master 2 Ingénieur - Sécurité", nbEtudiants: 10 },
+        { nom: "Inspecteur N1", nbEtudiants: 10 },
+        { nom: "Inspecteur N2", nbEtudiants: 10 }
+    ];
+
+    const profMatieres = [
+        { nom: "Mathématiques", nombre: 5 },
+        { nom: "Physique", nombre: 4 },
+        { nom: "Informatique", nombre: 6 }
+    ];
+
+    const alertes = [
+        { type: "alert-warning", icone: "⚠️", message: "10 étudiants n’ont pas payé" },
+        { type: "alert-success", icone: "✅", message: "15 étudiants sont à jour" }
+    ];
+
+    const activites = [
+        { date: "2025-12-26", type: "Paiement", badgeClass: "success", details: "STD000001 a payé 50 000 FCFA" },
+        { date: "2025-12-25", type: "Ajout", badgeClass: "info", details: "Classe Master 1 ajoutée" }
+    ];
+
+    /* =========================
+       AFFICHAGE
+    ========================= */
+    afficherStats(dataStats);
+    afficherFinance(dataFinance);
+    afficherRepartitionEtudiants(classesData);
+    afficherProfesseursParMatiere(profMatieres);
+    afficherAlertes(alertes);
+    afficherActivites(activites);
+
+    /* =========================
+       FONCTIONS
+    ========================= */
+
+    function afficherStats(data) {
+        document.getElementById("totalEtu").textContent = data.totalEtudiants ?? "—";
+        document.getElementById("totalProf").textContent = data.totalProfesseurs ?? "—";
+        document.getElementById("totalClasses").textContent = data.totalClasses ?? "—";
+        document.getElementById("anneeAcademique").textContent = data.anneeAcademique ?? "—";
+    }
+
+    function afficherFinance(data) {
+        document.getElementById("montantTotal").textContent = data.montantTotal ?? "0";
+        document.getElementById("montantPaye").textContent = data.montantPaye ?? "0";
+        document.getElementById("montantAttente").textContent = data.montantAttente ?? "0";
+        document.getElementById("tauxRecouvrement").textContent = data.tauxRecouvrement ?? "0%";
+        document.getElementById("etudiantsNonPaye").textContent = data.etudiantsNonPaye ?? "0";
+        document.getElementById("etudiantsPartiel").textContent = data.etudiantsPartiel ?? "0";
+        document.getElementById("etudiantsAJour").textContent = data.etudiantsAJour ?? "0";
+        document.getElementById("progressTotal").style.width = data.progressTotal ?? "0%";
+        document.getElementById("progressPaye").style.width = data.progressPaye ?? "0%";
+        document.getElementById("progressAttente").style.width = data.progressAttente ?? "0%";
+        document.getElementById("progressTaux").style.width = data.progressTaux ?? "0%";
+    }
+
+    function afficherRepartitionEtudiants(classesData) {
+        const barChart = document.getElementById("barChartClasses");
+        barChart.innerHTML = "";
+
+        if (!classesData || classesData.length === 0) {
+            barChart.innerHTML = "<p style='text-align:center;'>Aucune donnée</p>";
+            return;
+        }
+
+        const total = classesData.reduce((sum, c) => sum + c.nbEtudiants, 0);
+
+        classesData.forEach(c => {
+            const pct = total > 0 ? Math.round((c.nbEtudiants / total) * 100) : 0;
+            const div = document.createElement("div");
+            div.className = "bar-item";
+            div.innerHTML = `
+                <div class="bar-item-label">
+                    <span>${c.nom}</span>
+                    <span><strong>${c.nbEtudiants}</strong> (${pct}%)</span>
+                </div>
+                <div class="bar-item-bar">
+                    <div class="bar-item-fill" style="width:${pct}%"></div>
+                </div>
+            `;
+            barChart.appendChild(div);
+        });
+    }
+
+    function afficherProfesseursParMatiere(matieres) {
+        const container = document.getElementById("listeProfMatieres");
+        container.innerHTML = "";
+        matieres.forEach(m => {
+            const div = document.createElement("div");
+            div.className = "mini-card";
+            div.innerHTML = `<h4>${m.nom}</h4><div class="value">${m.nombre}</div>`;
+            container.appendChild(div);
+        });
+    }
+
+    function afficherAlertes(alertes) {
+        const container = document.getElementById("alertesContainer");
+        container.innerHTML = "";
+        alertes.forEach(a => {
+            const div = document.createElement("div");
+            div.className = `alert-box ${a.type}`;
+            div.innerHTML = `<span>${a.icone}</span> ${a.message}`;
+            container.appendChild(div);
+        });
+    }
+
+    function afficherActivites(activites) {
+        const tbody = document.getElementById("tbodyActivites");
+        tbody.innerHTML = "";
+        activites.forEach(act => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${act.date}</td>
+                <td><span class="badge ${act.badgeClass}">${act.type}</span></td>
+                <td>${act.details}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+});
+</script>
+
+
+
+</body>
+</html>
